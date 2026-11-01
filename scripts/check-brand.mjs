@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const pages = ['index.html', 'blog.html', 'careers.html', '404.html', 'articles/onboard-engineers-codebase-3-days.html'];
+const pages = ['index.html', 'blog.html', 'careers.html', '404.html', 'articles/onboard-engineers-codebase-3-days.html', 'privacy.html', 'terms.html', 'security.html'];
 const forbidden = /Onboard in days|locked in for life|Launching August 2026|SOC 2 Type II in progress|OAuth-only|Zero code retention|never used to train any model|\$\s*\d|"(?:lowPrice|highPrice|priceCurrency)"/i;
 for (const name of pages) {
   const html = fs.readFileSync(path.join(root, name), 'utf8');
@@ -12,7 +12,7 @@ for (const name of pages) {
   assert.ok(!/Xolvyn_(?:Full_Lockup|Mark)|\/og-image\.png/.test(html), 'Old artwork reference: '+name);
   assert.ok(html.includes('/assets/brand/xolvyn-logo-dark-small-20261013.svg'), 'Missing approved logo: '+name);
   assert.ok(html.includes('/assets/brand/favicon-20261013.ico'), 'Missing versioned favicon: '+name);
-  assert.ok(html.includes('styles.css?v=20261016'), 'Unversioned stylesheet: '+name);
+  assert.ok(html.includes('styles.css?v=20261101'), 'Unversioned stylesheet: '+name);
   for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(match[1]);
   const base = new URL(name === 'index.html' ? '/' : '/'+name.replace(/\.html$/, ''), 'https://getxolvyn.com');
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
@@ -28,6 +28,17 @@ for (const name of pages) {
 }
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+const article = fs.readFileSync(path.join(root, 'articles/onboard-engineers-codebase-3-days.html'), 'utf8');
+assert.ok(!/"@type"\s*:\s*"FAQPage"/.test(article), 'Article must not publish invisible FAQ schema');
+const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+for (const name of pages.filter(name => name !== '404.html')) {
+  const url = 'https://getxolvyn.com/' + (name === 'index.html' ? '' : name.replace(/\.html$/, ''));
+  const html = fs.readFileSync(path.join(root, name), 'utf8');
+  assert.ok(html.includes(`rel="canonical" href="${url}"`), 'Missing expected canonical: ' + name);
+  assert.ok(sitemap.includes(`<loc>${url}</loc>`), 'Missing sitemap URL: ' + name);
+}
+assert.ok(fs.readFileSync(path.join(root, 'robots.txt'), 'utf8').includes('Sitemap: https://getxolvyn.com/sitemap.xml'), 'Missing robots sitemap');
+assert.ok(home.includes('id="waitlist-privacy"') && home.includes('href="/privacy"'), 'Waitlist privacy link missing');
 const luminance = hex => {
   const values = hex.match(/[a-f0-9]{2}/gi).map(pair => parseInt(pair, 16) / 255).map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
   return values[0] * 0.2126 + values[1] * 0.7152 + values[2] * 0.0722;
@@ -39,7 +50,7 @@ for (const name of ['brand-blue-strong', 'brand-blue-hover']) {
   console.log(name+': white label contrast '+ratio.toFixed(2)+':1');
 }
 assert.ok(/\.mobile-menu \.mobile-cta \{[^}]*background: var\(--brand-blue-strong\)/.test(css));
-assert.ok(home.includes('<title>Xolvyn — Know your system.</title>'));
+assert.ok(home.includes('<title>Xolvyn — AI products for complex systems</title>'));
 assert.ok(home.includes('Waitlist open') && home.includes('Xolvyn is not live yet'));
 for (const name of pages) assert.ok(!/Get Early Access|early-access list/.test(fs.readFileSync(path.join(root, name), 'utf8')), 'Waitlist-only wording: '+name);
 assert.ok(home.includes('id="waitlist-form-main"') && home.includes('id="waitlist-step-2"'));
@@ -51,7 +62,7 @@ assert.ok(home.indexOf('id="example"') < home.indexOf('id="how-it-works"'));
 assert.ok(home.indexOf('id="how-it-works"') < home.indexOf('id="company"'));
 assert.ok(home.indexOf('id="company"') < home.indexOf('id="faq"'));
 assert.ok(home.includes('These are steps you take in the workspace, not an automatically verified execution sequence or a customer result.'));
-assert.ok(home.includes('href="#security-modal"') && home.includes('aria-haspopup="dialog"'));
+assert.ok(home.includes('href="/security"') && home.includes('href="/privacy"'));
 assert.ok(!/One workspace\.<br>A shared point of reference\./.test(home), 'Unverified collaboration implication');
 const graph = JSON.parse([...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)][0][1])['@graph'];
 const faq = graph.find(item => item['@type'] === 'FAQPage').mainEntity;
@@ -63,11 +74,11 @@ visibleFaq.forEach((item, index) => {
 });
 assert.ok(!fs.existsSync(path.join(root, 'pricing.html')), 'Do not publish pricing before approval.');
 assert.equal(fs.readFileSync(path.join(root, 'favicon.ico')).compare(fs.readFileSync(path.join(root, 'assets/brand/favicon-20261013.ico'))), 0);
-const social = fs.readFileSync(path.join(root, 'assets/brand/og-xolvyn-20261016.png'));
+const social = fs.readFileSync(path.join(root, 'assets/brand/og-xolvyn-company-20261101.png'));
 assert.equal(social.readUInt32BE(16), 1200); assert.equal(social.readUInt32BE(20), 630);
 for (const name of ['xolvyn-logo-dark-20261013.svg', 'xolvyn-logo-dark-small-20261013.svg', 'xolvyn-icon-20261013.svg']) {
   const svg = fs.readFileSync(path.join(root, 'assets/brand', name), 'utf8');
   assert.ok(svg.includes('viewBox=') && svg.includes('#2E7BFF'));
   assert.ok(!/<(?:script|text|image|rect)\b|https?:\/\/(?!www\.w3\.org)/.test(svg), 'Unexpected preview wrapper or font-based wordmark');
 }
-console.log('PASS brand, unpublished pricing, five pages, local references, schemas, preserved waitlist entry points, product outcomes, company story, FAQ parity, logo vectors and social dimensions.');
+console.log('PASS brand, unpublished pricing, eight pages, canonical and sitemap links, schemas, privacy link, waitlist entry points, product outcomes, FAQ parity, logo vectors and social dimensions.');

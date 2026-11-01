@@ -300,17 +300,9 @@ img {
   font-family: 'JetBrains Mono', monospace
 }
 
-/* Progressive enhancement: content is visible by default. The hidden/animated
-   pre-state only applies when JS is present (html.js set inline in <head>),
-   so no-JS crawlers and failed renders still see every section.
-   :where() keeps specificity at (0,1,0) so the reduced-motion override wins. */
+/* Content stays visible even if animation initialization fails. */
 .fade-up {
   transition: opacity 0.6s ease, transform 0.6s ease
-}
-
-:where(.js) .fade-up {
-  opacity: 0;
-  transform: translateY(30px)
 }
 
 .fade-up.visible {
@@ -2351,7 +2343,7 @@ img {
   flex: 1;
   padding: 13px 16px;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.42);
   border-radius: 10px;
   color: rgba(255, 255, 255, 0.85);
   font-size: 15px;
@@ -2366,7 +2358,7 @@ img {
 }
 
 .waitlist-form input::placeholder {
-  color: rgba(255, 255, 255, 0.2)
+  color: rgba(255, 255, 255, 0.65)
 }
 
 .waitlist-note {
@@ -2398,7 +2390,7 @@ img {
 
 .step2-sub {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.7);
   margin-bottom: 24px
 }
 
@@ -2563,13 +2555,21 @@ img {
 
 .involvement-desc {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.7);
   line-height: 1.5
 }
 
 #waitlist-step-2 {
   animation: fadeSlideUp 0.4s ease forwards
 }
+
+.involvement-card:has(input:focus-visible) { outline: 2px solid var(--brand-blue-bright); outline-offset: 3px; }
+#waitlist-privacy { margin: 0 auto 12px; color: rgba(255,255,255,.7); }
+#waitlist-privacy a, .policy-content a { color: var(--brand-blue-bright); text-decoration: underline; }
+.policy-content { max-width: 800px; line-height: 1.7; }
+.policy-content h1 { font-size: clamp(32px, 5vw, 52px); margin-bottom: 20px; }
+.policy-content h2 { font-size: 20px; margin: 32px 0 10px; }
+.policy-content p { margin: 0 0 16px; color: rgba(255,255,255,.8); }
 
 @keyframes fadeSlideUp {
   from {

@@ -7,11 +7,27 @@ if (navbar) {
 }
 
 // ===== MODAL SYSTEM =====
+let modalOpener = null;
+let inertBeforeModal = [];
 function openModal(id) {
   const modal = document.getElementById(id);
   if (modal) {
+    const previous = document.querySelector('.modal-overlay.open');
+    if (previous) closeModal(previous.id);
+    modalOpener = document.activeElement;
+    const panel = modal.querySelector('.modal');
+    const heading = panel?.querySelector('h3');
+    if (panel && heading) {
+      heading.id ||= `${id}-title`;
+      panel.setAttribute('role', 'dialog');
+      panel.setAttribute('aria-modal', 'true');
+      panel.setAttribute('aria-labelledby', heading.id);
+    }
+    inertBeforeModal = Array.from(document.body.children).filter(el => el !== modal).map(el => [el, el.inert]);
+    inertBeforeModal.forEach(([el]) => { el.inert = true; });
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
+    (panel?.querySelector('button, a[href], input') || panel)?.focus();
   }
 }
 
@@ -20,6 +36,10 @@ function closeModal(id) {
   if (modal) {
     modal.classList.remove('open');
     document.body.style.overflow = '';
+    inertBeforeModal.forEach(([el, wasInert]) => { el.inert = wasInert; });
+    inertBeforeModal = [];
+    modalOpener?.focus();
+    modalOpener = null;
   }
 }
 
@@ -29,11 +49,16 @@ function closeModalIfOverlay(event, id) {
 
 // Close any open modal on Escape key
 document.addEventListener('keydown', (e) => {
+  const modal = document.querySelector('.modal-overlay.open');
+  if (!modal) return;
   if (e.key === 'Escape') {
-    document.querySelectorAll('.modal-overlay.open').forEach(m => {
-      m.classList.remove('open');
-      document.body.style.overflow = '';
-    });
+    closeModal(modal.id);
+  } else if (e.key === 'Tab') {
+    const items = Array.from(modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+    if (!items.length) { e.preventDefault(); return; }
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 });
 
@@ -45,12 +70,14 @@ if (hamburgerBtn && mobileMenu) {
   hamburgerBtn.addEventListener('click', () => {
     mobileMenu.classList.toggle('open');
     hamburgerBtn.classList.toggle('active');
+    hamburgerBtn.setAttribute('aria-expanded', String(mobileMenu.classList.contains('open')));
   });
 
   document.querySelectorAll('.mobile-menu a').forEach(a => {
     a.addEventListener('click', () => {
       mobileMenu.classList.remove('open');
       hamburgerBtn.classList.remove('active');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
     });
   });
 }
@@ -97,6 +124,7 @@ if (spyLinks.length) {
 }
 
 // ===== FADE UP ON SCROLL =====
+if ('IntersectionObserver' in window) {
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -106,6 +134,7 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
 document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+}
 
 // ===== FAQ ACCORDION =====
 document.querySelectorAll('.faq-q').forEach(q => {
@@ -267,6 +296,15 @@ function handleWaitlistStep1() {
   const note = document.getElementById('waitlist-note');
   if (note) note.style.display = 'none';
   document.getElementById('waitlist-step-2').style.display = 'block';
+  document.getElementById('waitlist-review-email').textContent = email;
+  document.getElementById('waitlist-step2-title').focus();
+}
+
+function editWaitlistEmail() {
+  document.getElementById('waitlist-step-2').style.display = 'none';
+  document.getElementById('waitlist-form-main').style.display = '';
+  document.getElementById('waitlist-note').style.display = '';
+  document.getElementById('waitlist-email').focus();
 }
 
 // Enable confirm button when a radio is selected
@@ -346,6 +384,7 @@ async function handleWaitlistStep2() {
       } else {
         successEl.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" style="flex-shrink:0"><polyline points="20 6 9 17 4 12"/></svg> <span>You're on the list${planText}. We'll email you at launch.</span>`;
       }
+      successEl.focus();
     } else {
       throw new Error('Submission failed');
     }

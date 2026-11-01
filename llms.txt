@@ -1,13 +1,12 @@
 # Xolvyn
 
 > Know your system.
-> Codebase understanding and security analysis for engineering teams.
+> AI products for teams working with complex technology.
 
 ## Company and product
-Xolvyn builds tools that help engineering teams understand and improve their
-software. It is starting with one product, also named Xolvyn: a workspace that
-brings codebase exploration and security analysis together. The company story
-is visible in the homepage's About Xolvyn section; future products are not advertised.
+Xolvyn is building AI products that help teams understand their technology and
+put it to better use. Its first product, also named Xolvyn, is a workspace in
+development for codebase exploration and security analysis.
 
 ## Availability and pricing
 The product is not live. Its waitlist is open while Xolvyn prepares for launch. Join the waitlist on the marketing
@@ -38,9 +37,12 @@ No compliance certification, model-training restriction or zero-retention
 guarantee is asserted by this summary.
 
 ## Public pages
-- [Home](https://getxolvyn.com/): Product outcomes, development preview, how it works, FAQ and waitlist registration.
+- [Home](https://getxolvyn.com/): Company direction, first-product outcomes, FAQ and waitlist registration.
 - [Example investigation](https://getxolvyn.com/#example): Illustrative account-access investigation, not a verified execution trace.
-- [About Xolvyn](https://getxolvyn.com/#company): The company behind the workspace.
+- [About Xolvyn](https://getxolvyn.com/#company): Company direction and first product.
+- [Privacy information](https://getxolvyn.com/privacy): Pre-launch waitlist data-handling summary.
+- [Security](https://getxolvyn.com/security): Pre-launch repository processing summary.
+- [Waitlist terms](https://getxolvyn.com/terms): Pre-launch waitlist terms.
 - [Blog](https://getxolvyn.com/blog): Understanding code and risk.
 - [A practical guide to understanding an unfamiliar codebase](https://getxolvyn.com/articles/onboard-engineers-codebase-3-days): Source-backed investigation, not a three-day guarantee.
 - [Careers](https://getxolvyn.com/careers): Applications remain closed.
