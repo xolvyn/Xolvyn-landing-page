@@ -1,3 +1,12 @@
+/* Xolvyn brand values. Keep layout, typography and behavior on the existing system. */
+:root {
+  --brand-blue: #2E7BFF;
+  --brand-blue-strong: #206EF1;
+  --brand-blue-hover: #185ED4;
+  --brand-blue-bright: #84B1FE;
+  --brand-blue-rgb: 46, 123, 255;
+}
+
 /* ===== SELF-HOSTED FONTS (same-origin, variable woff2, latin subset) ===== */
 @font-face {
   font-family: 'Inter';
@@ -155,7 +164,7 @@ img {
 }
 
 .section-cite a:hover {
-  color: #60A5FA;
+  color: var(--brand-blue-bright);
 }
 
 .section-cite a:focus-visible {
@@ -283,11 +292,11 @@ img {
 }
 
 .text-blue {
-  color: #60A5FA;
+  color: var(--brand-blue-bright);
 }
 
 .text-code {
-  color: #60A5FA;
+  color: var(--brand-blue-bright);
   font-family: 'JetBrains Mono', monospace
 }
 
@@ -322,14 +331,14 @@ img {
 }
 
 .btn-primary {
-  background: #3B82F6;
+  background: var(--brand-blue-strong);
   color: #fff;
   position: relative;
   overflow: hidden
 }
 
 .btn-primary:hover {
-  background: #2563EB
+  background: var(--brand-blue-hover)
 }
 
 .btn-primary::after {
@@ -354,7 +363,7 @@ img {
 }
 
 .btn-ghost:hover {
-  border-color: #3B82F6;
+  border-color: var(--brand-blue);
   color: rgba(255, 255, 255, 0.9)
 }
 
@@ -520,7 +529,7 @@ img {
   display: block;
   text-align: center;
   padding: 13px 0;
-  background: #3B82F6;
+  background: var(--brand-blue-strong);
   color: #fff;
   border-radius: 8px;
   font-weight: 600;
@@ -528,7 +537,7 @@ img {
 }
 
 .mobile-menu .mobile-cta:hover {
-  background: #2563EB
+  background: var(--brand-blue-hover)
 }
 
 /* ===== HERO ===== */
@@ -552,7 +561,7 @@ img {
   transform: translateX(-50%);
   width: 900px;
   height: 600px;
-  background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.06) 0%, transparent 65%);
+  background: radial-gradient(ellipse at center, rgba(var(--brand-blue-rgb), 0.06) 0%, transparent 65%);
   pointer-events: none
 }
 
@@ -661,7 +670,7 @@ img {
 
 .btn-hero.btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3)
+  box-shadow: 0 6px 20px rgba(var(--brand-blue-rgb), 0.3)
 }
 
 .btn-hero.btn-ghost {
@@ -759,7 +768,7 @@ img {
   background: #0d0d0d;
   overflow: hidden;
   position: relative;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 40px 100px rgba(0, 0, 0, 0.65), 0 0 80px rgba(59, 130, 246, 0.08);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 40px 100px rgba(0, 0, 0, 0.65), 0 0 80px rgba(var(--brand-blue-rgb), 0.08);
   text-align: left
 }
 
@@ -936,15 +945,15 @@ img {
   font-size: 13px;
   font-weight: 700;
   color: #fff;
-  border: 1px solid rgba(59, 130, 246, 0.6);
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25) 0%, rgba(59, 130, 246, 0.12) 100%);
+  border: 1px solid rgba(var(--brand-blue-rgb), 0.6);
+  background: linear-gradient(135deg, rgba(var(--brand-blue-rgb), 0.25) 0%, rgba(var(--brand-blue-rgb), 0.12) 100%);
   flex-shrink: 0;
   cursor: pointer;
   font-family: inherit;
   letter-spacing: -0.005em;
   position: relative;
   z-index: 5;
-  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2), 0 0 20px rgba(59, 130, 246, 0.35), 0 0 40px rgba(59, 130, 246, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 1px rgba(var(--brand-blue-rgb), 0.2), 0 0 20px rgba(var(--brand-blue-rgb), 0.35), 0 0 40px rgba(var(--brand-blue-rgb), 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   animation: mentorGlow 2.6s ease-in-out infinite;
   white-space: nowrap;
   transition: transform 0.2s
@@ -956,18 +965,18 @@ img {
 
 .mock-mentor-btn svg {
   flex-shrink: 0;
-  filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.7))
+  filter: drop-shadow(0 0 6px rgba(var(--brand-blue-rgb), 0.7))
 }
 
 @keyframes mentorGlow {
 
   0%,
   100% {
-    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2), 0 0 16px rgba(59, 130, 246, 0.3), 0 0 32px rgba(59, 130, 246, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12)
+    box-shadow: 0 0 0 1px rgba(var(--brand-blue-rgb), 0.2), 0 0 16px rgba(var(--brand-blue-rgb), 0.3), 0 0 32px rgba(var(--brand-blue-rgb), 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12)
   }
 
   50% {
-    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.5), 0 0 28px rgba(59, 130, 246, 0.6), 0 0 60px rgba(59, 130, 246, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18)
+    box-shadow: 0 0 0 1px rgba(var(--brand-blue-rgb), 0.5), 0 0 28px rgba(var(--brand-blue-rgb), 0.6), 0 0 60px rgba(var(--brand-blue-rgb), 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18)
   }
 }
 
@@ -1090,8 +1099,8 @@ img {
 }
 
 .mock-file.active-file {
-  background: rgba(59, 130, 246, 0.08);
-  border: 1px solid rgba(59, 130, 246, 0.2)
+  background: rgba(var(--brand-blue-rgb), 0.08);
+  border: 1px solid rgba(var(--brand-blue-rgb), 0.2)
 }
 
 .mock-file.active-file>span:nth-child(2) {
@@ -1351,8 +1360,8 @@ img {
   width: 30px;
   height: 30px;
   border-radius: 7px;
-  background: rgba(59, 130, 246, 0.12);
-  border: 1px solid rgba(59, 130, 246, 0.25);
+  background: rgba(var(--brand-blue-rgb), 0.12);
+  border: 1px solid rgba(var(--brand-blue-rgb), 0.25);
   display: flex;
   align-items: center;
   justify-content: center
@@ -1518,8 +1527,8 @@ img {
 }
 
 .pain-icon-wrap.blue {
-  background: rgba(59, 130, 246, 0.08);
-  border-color: rgba(59, 130, 246, 0.2)
+  background: rgba(var(--brand-blue-rgb), 0.08);
+  border-color: rgba(var(--brand-blue-rgb), 0.2)
 }
 
 .pain-icon-wrap.orange {
@@ -1628,7 +1637,7 @@ img {
   padding: 12px 14px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
-  color: #60A5FA;
+  color: var(--brand-blue-bright);
   line-height: 1.7
 }
 
@@ -1657,9 +1666,9 @@ img {
 }
 
 .who-badge.blue {
-  background: rgba(59, 130, 246, 0.1);
-  color: #60A5FA;
-  border: 1px solid rgba(59, 130, 246, 0.2)
+  background: rgba(var(--brand-blue-rgb), 0.1);
+  color: var(--brand-blue-bright);
+  border: 1px solid rgba(var(--brand-blue-rgb), 0.2)
 }
 
 .who-badge.green {
@@ -1743,7 +1752,7 @@ img {
   font-family: 'JetBrains Mono', monospace;
   font-size: 42px;
   font-weight: 800;
-  color: #3B82F6;
+  color: var(--brand-blue);
   margin-bottom: 8px;
   line-height: 1
 }
@@ -1839,9 +1848,9 @@ img {
 }
 
 .step-icon.blue {
-  background: rgba(59, 130, 246, 0.1);
-  border-color: rgba(59, 130, 246, 0.2);
-  color: #3B82F6
+  background: rgba(var(--brand-blue-rgb), 0.1);
+  border-color: rgba(var(--brand-blue-rgb), 0.2);
+  color: var(--brand-blue)
 }
 
 .step-icon.mauve {
@@ -1866,7 +1875,7 @@ img {
 }
 
 .step-num.blue {
-  color: rgba(59, 130, 246, 0.7)
+  color: rgba(var(--brand-blue-rgb), 0.7)
 }
 
 .step-num.mauve {
@@ -1903,7 +1912,7 @@ img {
   border-radius: 8px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
-  color: #60A5FA;
+  color: var(--brand-blue-bright);
   align-self: flex-start;
   margin-top: auto;
   max-width: 100%;
@@ -1926,7 +1935,7 @@ img {
 .progress-fill {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #3B82F6, #60A5FA);
+  background: linear-gradient(90deg, var(--brand-blue), var(--brand-blue-bright));
   border-radius: 3px;
   animation: progressGlow 2s ease-in-out infinite
 }
@@ -1986,13 +1995,13 @@ img {
 }
 
 .pricing-locked-featured {
-  border-color: rgba(59, 130, 246, 0.4);
-  background: rgba(59, 130, 246, 0.04)
+  border-color: rgba(var(--brand-blue-rgb), 0.4);
+  background: rgba(var(--brand-blue-rgb), 0.04)
 }
 
 .pricing-locked-featured:hover {
-  border-color: rgba(59, 130, 246, 0.6);
-  box-shadow: 0 16px 40px rgba(59, 130, 246, 0.15)
+  border-color: rgba(var(--brand-blue-rgb), 0.6);
+  box-shadow: 0 16px 40px rgba(var(--brand-blue-rgb), 0.15)
 }
 
 .pricing-popular {
@@ -2000,7 +2009,7 @@ img {
   top: -11px;
   left: 50%;
   transform: translateX(-50%);
-  background: linear-gradient(135deg, #3B82F6, #2563EB);
+  background: linear-gradient(135deg, var(--brand-blue), var(--brand-blue-hover));
   color: #fff;
   font-size: 10px;
   font-weight: 700;
@@ -2009,7 +2018,7 @@ img {
   padding: 5px 14px;
   border-radius: 20px;
   white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+  box-shadow: 0 4px 12px rgba(var(--brand-blue-rgb), 0.4);
   z-index: 2
 }
 
@@ -2037,9 +2046,9 @@ img {
 }
 
 .featured-badge {
-  color: #60A5FA;
-  background: rgba(59, 130, 246, 0.1);
-  border-color: rgba(59, 130, 246, 0.25)
+  color: var(--brand-blue-bright);
+  background: rgba(var(--brand-blue-rgb), 0.1);
+  border-color: rgba(var(--brand-blue-rgb), 0.25)
 }
 
 .pricing-plan-name {
@@ -2147,15 +2156,15 @@ img {
 }
 
 .btn-plan-claim.claim-featured {
-  background: #3B82F6;
-  border-color: #3B82F6;
+  background: var(--brand-blue);
+  border-color: var(--brand-blue);
   color: #fff
 }
 
 .btn-plan-claim.claim-featured:hover {
-  background: #2563EB;
-  border-color: #2563EB;
-  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3)
+  background: var(--brand-blue-hover);
+  border-color: var(--brand-blue-hover);
+  box-shadow: 0 4px 16px rgba(var(--brand-blue-rgb), 0.3)
 }
 
 /* Selected state (after click) */
@@ -2268,7 +2277,7 @@ img {
   transform: translateX(-50%);
   width: 500px;
   height: 300px;
-  background: radial-gradient(ellipse, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(var(--brand-blue-rgb), 0.08) 0%, transparent 70%);
   pointer-events: none
 }
 
@@ -2352,8 +2361,8 @@ img {
 }
 
 .waitlist-form input:focus {
-  border-color: #3B82F6;
-  background: rgba(59, 130, 246, 0.04)
+  border-color: var(--brand-blue);
+  background: rgba(var(--brand-blue-rgb), 0.04)
 }
 
 .waitlist-form input::placeholder {
@@ -2514,17 +2523,17 @@ img {
   border-color: rgba(255, 255, 255, 0.4)
 }
 
-.involvement-card[data-accent="#3B82F6"]:has(input[type="radio"]:checked) {
-  border-color: #3B82F6;
-  background: rgba(59, 130, 246, 0.06)
+.involvement-card[data-accent="var(--brand-blue)"]:has(input[type="radio"]:checked) {
+  border-color: var(--brand-blue);
+  background: rgba(var(--brand-blue-rgb), 0.06)
 }
 
-.involvement-card[data-accent="#3B82F6"]:has(input[type="radio"]:checked) .involvement-radio {
-  border-color: #3B82F6
+.involvement-card[data-accent="var(--brand-blue)"]:has(input[type="radio"]:checked) .involvement-radio {
+  border-color: var(--brand-blue)
 }
 
-.involvement-card[data-accent="#3B82F6"]:has(input[type="radio"]:checked) .involvement-radio::after {
-  background: #3B82F6
+.involvement-card[data-accent="var(--brand-blue)"]:has(input[type="radio"]:checked) .involvement-radio::after {
+  background: var(--brand-blue)
 }
 
 .involvement-card[data-accent="#22C55E"]:has(input[type="radio"]:checked) {
@@ -3508,7 +3517,7 @@ img {
   overflow-y: auto;
   position: relative;
   animation: slideUpModal 0.3s ease;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(59, 130, 246, 0.05)
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(var(--brand-blue-rgb), 0.05)
 }
 
 @keyframes slideUpModal {
@@ -3605,7 +3614,7 @@ img {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(59, 130, 246, 0.7)
+  background: rgba(var(--brand-blue-rgb), 0.7)
 }
 
 .modal-list li strong {
@@ -3656,22 +3665,22 @@ img {
 }
 
 .blog-teaser-all {
-  color: #60A5FA;
+  color: var(--brand-blue-bright);
   font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.01em;
   padding: 10px 18px;
-  border: 1px solid rgba(59, 130, 246, 0.25);
+  border: 1px solid rgba(var(--brand-blue-rgb), 0.25);
   border-radius: 8px;
-  background: rgba(59, 130, 246, 0.05);
+  background: rgba(var(--brand-blue-rgb), 0.05);
   transition: all 0.2s ease;
   white-space: nowrap;
   flex-shrink: 0
 }
 
 .blog-teaser-all:hover {
-  background: rgba(59, 130, 246, 0.12);
-  border-color: rgba(59, 130, 246, 0.5);
+  background: rgba(var(--brand-blue-rgb), 0.12);
+  border-color: rgba(var(--brand-blue-rgb), 0.5);
   color: #93C5FD
 }
 
@@ -3695,13 +3704,13 @@ img {
 
 a.blog-teaser-card:hover {
   background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(59, 130, 246, 0.35);
+  border-color: rgba(var(--brand-blue-rgb), 0.35);
   transform: translateY(-2px)
 }
 
 .blog-teaser-featured {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(59, 130, 246, 0.02));
-  border-color: rgba(59, 130, 246, 0.25);
+  background: linear-gradient(135deg, rgba(var(--brand-blue-rgb), 0.08), rgba(var(--brand-blue-rgb), 0.02));
+  border-color: rgba(var(--brand-blue-rgb), 0.25);
   padding: 32px
 }
 
@@ -3723,11 +3732,11 @@ a.blog-teaser-card:hover {
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #60A5FA;
+  color: var(--brand-blue-bright);
   padding: 4px 10px;
-  border: 1px solid rgba(59, 130, 246, 0.25);
+  border: 1px solid rgba(var(--brand-blue-rgb), 0.25);
   border-radius: 4px;
-  background: rgba(59, 130, 246, 0.06);
+  background: rgba(var(--brand-blue-rgb), 0.06);
   margin-bottom: 16px;
   width: fit-content
 }
@@ -3779,7 +3788,7 @@ a.blog-teaser-card:hover {
 }
 
 .blog-teaser-link {
-  color: #60A5FA;
+  color: var(--brand-blue-bright);
   font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -3851,7 +3860,7 @@ a.blog-teaser-card:hover {
   height: 2px;
   width: 100%;
   margin-top: 4px;
-  background: #3B82F6;
+  background: var(--brand-blue);
   border-radius: 2px
 }
 
@@ -3870,7 +3879,7 @@ a.blog-teaser-card:hover {
   transform: translateX(-50%);
   width: 600px;
   height: 280px;
-  background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.12), transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(var(--brand-blue-rgb), 0.12), transparent 70%);
   pointer-events: none;
   z-index: 0
 }
@@ -3924,15 +3933,15 @@ a.blog-teaser-card:hover {
 
 a.blog-card:hover {
   background: rgba(255, 255, 255, 0.035);
-  border-color: rgba(59, 130, 246, 0.35);
+  border-color: rgba(var(--brand-blue-rgb), 0.35);
   transform: translateY(-2px)
 }
 
 .blog-card-featured {
   grid-column: 1 / -1;
   padding: 36px;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(59, 130, 246, 0.02));
-  border-color: rgba(59, 130, 246, 0.25)
+  background: linear-gradient(135deg, rgba(var(--brand-blue-rgb), 0.08), rgba(var(--brand-blue-rgb), 0.02));
+  border-color: rgba(var(--brand-blue-rgb), 0.25)
 }
 
 .blog-card-featured::after {
@@ -3944,11 +3953,11 @@ a.blog-card:hover {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.1em;
-  color: #3B82F6;
+  color: var(--brand-blue);
   padding: 4px 10px;
-  border: 1px solid rgba(59, 130, 246, 0.35);
+  border: 1px solid rgba(var(--brand-blue-rgb), 0.35);
   border-radius: 4px;
-  background: rgba(59, 130, 246, 0.08)
+  background: rgba(var(--brand-blue-rgb), 0.08)
 }
 
 .blog-card-tag {
@@ -3958,11 +3967,11 @@ a.blog-card:hover {
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #60A5FA;
+  color: var(--brand-blue-bright);
   padding: 4px 10px;
-  border: 1px solid rgba(59, 130, 246, 0.25);
+  border: 1px solid rgba(var(--brand-blue-rgb), 0.25);
   border-radius: 4px;
-  background: rgba(59, 130, 246, 0.06);
+  background: rgba(var(--brand-blue-rgb), 0.06);
   margin-bottom: 18px;
   width: fit-content
 }
@@ -4009,7 +4018,7 @@ a.blog-card:hover {
 }
 
 .blog-card-link {
-  color: #60A5FA;
+  color: var(--brand-blue-bright);
   font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -4026,8 +4035,8 @@ a.blog-card:hover {
 
 /* ===== BLOG NEWSLETTER CTA ===== */
 .blog-newsletter {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.06), rgba(255, 255, 255, 0.02));
-  border: 1px solid rgba(59, 130, 246, 0.18);
+  background: linear-gradient(135deg, rgba(var(--brand-blue-rgb), 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(var(--brand-blue-rgb), 0.18);
   border-radius: 16px;
   padding: 48px 32px;
   text-align: center
@@ -4079,7 +4088,7 @@ a.blog-card:hover {
 }
 
 .article-breadcrumb a:hover {
-  color: #60A5FA
+  color: var(--brand-blue-bright)
 }
 
 .article-tag {
@@ -4089,11 +4098,11 @@ a.blog-card:hover {
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #60A5FA;
+  color: var(--brand-blue-bright);
   padding: 4px 10px;
-  border: 1px solid rgba(59, 130, 246, 0.25);
+  border: 1px solid rgba(var(--brand-blue-rgb), 0.25);
   border-radius: 4px;
-  background: rgba(59, 130, 246, 0.06);
+  background: rgba(var(--brand-blue-rgb), 0.06);
   margin-bottom: 20px
 }
 
@@ -4193,7 +4202,7 @@ a.blog-card:hover {
 }
 
 .article-body a {
-  color: #60A5FA;
+  color: var(--brand-blue-bright);
   text-decoration: underline;
   text-decoration-color: rgba(96, 165, 250, 0.3);
   text-underline-offset: 3px;
@@ -4219,11 +4228,11 @@ a.blog-card:hover {
 .article-body a.btn-primary,
 .article-body a.btn-primary:hover {
   color: #fff;
-  background: #3B82F6
+  background: var(--brand-blue)
 }
 
 .article-body a.btn-primary:hover {
-  background: #2563EB
+  background: var(--brand-blue-hover)
 }
 
 .article-body code {
@@ -4274,7 +4283,7 @@ a.blog-card:hover {
 }
 
 .article-toc a:hover {
-  color: #60A5FA
+  color: var(--brand-blue-bright)
 }
 
 /* Article tables */
@@ -4299,7 +4308,7 @@ a.blog-card:hover {
 }
 
 .article-table th {
-  background: rgba(59, 130, 246, 0.05);
+  background: rgba(var(--brand-blue-rgb), 0.05);
   font-weight: 600;
   color: rgba(255, 255, 255, 0.9);
   font-size: 13px;
@@ -4355,8 +4364,8 @@ a.blog-card:hover {
 
 /* Inline + final CTAs */
 .article-cta-inline {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(59, 130, 246, 0.02));
-  border: 1px solid rgba(59, 130, 246, 0.22);
+  background: linear-gradient(135deg, rgba(var(--brand-blue-rgb), 0.08), rgba(var(--brand-blue-rgb), 0.02));
+  border: 1px solid rgba(var(--brand-blue-rgb), 0.22);
   border-radius: 12px;
   padding: 24px 28px;
   margin: 40px 0
@@ -4372,8 +4381,8 @@ a.blog-card:hover {
 }
 
 .article-cta-final {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.03));
-  border: 1px solid rgba(59, 130, 246, 0.28);
+  background: linear-gradient(135deg, rgba(var(--brand-blue-rgb), 0.1), rgba(var(--brand-blue-rgb), 0.03));
+  border: 1px solid rgba(var(--brand-blue-rgb), 0.28);
   border-radius: 16px;
   padding: 36px;
   margin: 56px 0 32px
@@ -4441,7 +4450,7 @@ a.blog-card:hover {
 
 .related-card:hover {
   background: rgba(255, 255, 255, 0.035);
-  border-color: rgba(59, 130, 246, 0.3)
+  border-color: rgba(var(--brand-blue-rgb), 0.3)
 }
 
 .related-card h4 {
@@ -4649,11 +4658,11 @@ a.blog-card:hover {
 
 /* Highlighted Xolvyn column */
 .compare-table .compare-col-xolvyn {
-  background: rgba(59, 130, 246, 0.06)
+  background: rgba(var(--brand-blue-rgb), 0.06)
 }
 
 .compare-table thead th.compare-col-xolvyn {
-  color: #60A5FA
+  color: var(--brand-blue-bright)
 }
 
 .cmp-yes {
@@ -4693,13 +4702,13 @@ a.blog-card:hover {
 
 /* "1 open role" badge segment uses the blue accent instead of green */
 .badge-status.badge-hiring {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.18) 0%, rgba(59, 130, 246, 0.07) 100%);
-  color: #60A5FA
+  background: linear-gradient(135deg, rgba(var(--brand-blue-rgb), 0.18) 0%, rgba(var(--brand-blue-rgb), 0.07) 100%);
+  color: var(--brand-blue-bright)
 }
 
 .badge-status.badge-hiring .badge-dot {
-  background: #3B82F6;
-  box-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
+  background: var(--brand-blue);
+  box-shadow: 0 0 10px rgba(var(--brand-blue-rgb), 0.8);
   animation-name: badgePulseBlue
 }
 
@@ -4707,11 +4716,11 @@ a.blog-card:hover {
 
   0%,
   100% {
-    box-shadow: 0 0 8px rgba(59, 130, 246, 0.6)
+    box-shadow: 0 0 8px rgba(var(--brand-blue-rgb), 0.6)
   }
 
   50% {
-    box-shadow: 0 0 18px rgba(59, 130, 246, 1)
+    box-shadow: 0 0 18px rgba(var(--brand-blue-rgb), 1)
   }
 }
 
@@ -4818,7 +4827,7 @@ a.blog-card:hover {
   width: 8px;
   height: 8px;
   border-radius: 2px;
-  background: rgba(59, 130, 246, 0.55)
+  background: rgba(var(--brand-blue-rgb), 0.55)
 }
 
 .role-col.nice-to-have li::before {
@@ -4847,7 +4856,7 @@ a.blog-card:hover {
 }
 
 .role-actions .text-link:hover {
-  color: #60A5FA
+  color: var(--brand-blue-bright)
 }
 
 /* ===== "WHAT THIS ACTUALLY IS" — radically honest ===== */
@@ -4864,7 +4873,7 @@ a.blog-card:hover {
   align-items: start;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.05);
-  border-left: 2px solid rgba(59, 130, 246, 0.35);
+  border-left: 2px solid rgba(var(--brand-blue-rgb), 0.35);
   border-radius: 12px;
   padding: 24px 26px;
   transition: all 0.3s
@@ -4872,7 +4881,7 @@ a.blog-card:hover {
 
 .honest-block:hover {
   background: rgba(255, 255, 255, 0.035);
-  border-left-color: rgba(59, 130, 246, 0.7)
+  border-left-color: rgba(var(--brand-blue-rgb), 0.7)
 }
 
 .honest-num {
@@ -4909,14 +4918,14 @@ a.blog-card:hover {
 
 .honest-block .mono-accent {
   font-family: 'JetBrains Mono', monospace;
-  color: #60A5FA;
+  color: var(--brand-blue-bright);
   font-size: 13.5px
 }
 
 /* ===== APPLICATION CHALLENGE ===== */
 .challenge-card {
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(59, 130, 246, 0.06) 0%, transparent 55%),
+    radial-gradient(120% 140% at 0% 0%, rgba(var(--brand-blue-rgb), 0.06) 0%, transparent 55%),
     rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 18px;
@@ -4974,7 +4983,7 @@ a.blog-card:hover {
   font-family: 'JetBrains Mono', monospace;
   font-size: 12px;
   font-weight: 700;
-  color: #60A5FA;
+  color: var(--brand-blue-bright);
   display: block;
   margin-bottom: 10px
 }
@@ -5062,9 +5071,9 @@ a.blog-card:hover {
   width: 24px;
   height: 24px;
   border-radius: 7px;
-  background: rgba(59, 130, 246, 0.12);
-  border: 1px solid rgba(59, 130, 246, 0.25);
-  color: #60A5FA;
+  background: rgba(var(--brand-blue-rgb), 0.12);
+  border: 1px solid rgba(var(--brand-blue-rgb), 0.25);
+  color: var(--brand-blue-bright);
   font-family: 'JetBrains Mono', monospace;
   font-size: 12px;
   font-weight: 700;
@@ -5079,8 +5088,8 @@ a.blog-card:hover {
 }
 
 .modal-motive {
-  background: rgba(59, 130, 246, 0.06);
-  border: 1px solid rgba(59, 130, 246, 0.18);
+  background: rgba(var(--brand-blue-rgb), 0.06);
+  border: 1px solid rgba(var(--brand-blue-rgb), 0.18);
   border-radius: 10px;
   padding: 16px 18px;
   margin-bottom: 20px
@@ -5092,7 +5101,7 @@ a.blog-card:hover {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #60A5FA;
+  color: var(--brand-blue-bright);
   margin-bottom: 7px
 }
 
@@ -5207,7 +5216,7 @@ a.blog-card:hover {
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #60A5FA;
+  color: var(--brand-blue-bright);
   margin-bottom: 13px
 }
 
@@ -5233,7 +5242,7 @@ a.blog-card:hover {
   width: 6px;
   height: 6px;
   border-radius: 2px;
-  background: rgba(59, 130, 246, 0.4)
+  background: rgba(var(--brand-blue-rgb), 0.4)
 }
 
 .stack-group li strong {
@@ -5250,8 +5259,8 @@ a.blog-card:hover {
 }
 
 .stack-note {
-  background: rgba(59, 130, 246, 0.06);
-  border: 1px solid rgba(59, 130, 246, 0.18);
+  background: rgba(var(--brand-blue-rgb), 0.06);
+  border: 1px solid rgba(var(--brand-blue-rgb), 0.18);
   border-radius: 12px;
   padding: 16px 18px;
   margin-bottom: 22px
@@ -5364,7 +5373,7 @@ a.blog-card:hover {
     text-align: right
   }
   .compare-table tr td:last-child { border-bottom: none }
-  .compare-table td.compare-col-xolvyn { background: rgba(59, 130, 246, 0.06) }
+  .compare-table td.compare-col-xolvyn { background: rgba(var(--brand-blue-rgb), 0.06) }
 
   /* Row labels via the column headers (no markup change needed) */
   .compare-table td::before {
@@ -5439,7 +5448,7 @@ a.blog-card:hover {
   transform: translate(-50%, -50%);
   width: 110%;
   height: 110%;
-  background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.06) 0%, transparent 65%);
+  background: radial-gradient(ellipse at center, rgba(var(--brand-blue-rgb), 0.06) 0%, transparent 65%);
   pointer-events: none;
   z-index: 0
 }
@@ -5680,7 +5689,7 @@ a.blog-card:hover {
   top: -40px;
   width: 880px;
   height: 560px;
-  background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.10) 0%, transparent 68%)
+  background: radial-gradient(ellipse at center, rgba(var(--brand-blue-rgb), 0.10) 0%, transparent 68%)
 }
 
 /* Quiet drifting accent blob, bottom-right corner */
@@ -5691,7 +5700,7 @@ a.blog-card:hover {
   width: 460px;
   height: 460px;
   border-radius: 50%;
-  background: radial-gradient(circle at center, rgba(59, 130, 246, 0.07), transparent 65%);
+  background: radial-gradient(circle at center, rgba(var(--brand-blue-rgb), 0.07), transparent 65%);
   filter: blur(70px);
   pointer-events: none;
   animation: heroBlobDrift 22s ease-in-out infinite alternate
@@ -5994,9 +6003,9 @@ a.blog-card:hover {
   overflow: hidden;
   text-align: center;
   padding: clamp(40px, 6vw, 72px) clamp(20px, 4vw, 48px);
-  border: 1px solid rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(var(--brand-blue-rgb), 0.16);
   border-radius: 20px;
-  background: linear-gradient(180deg, rgba(59, 130, 246, 0.05) 0%, rgba(255, 255, 255, 0.015) 62%)
+  background: linear-gradient(180deg, rgba(var(--brand-blue-rgb), 0.05) 0%, rgba(255, 255, 255, 0.015) 62%)
 }
 
 .teams-glow {
@@ -6006,7 +6015,7 @@ a.blog-card:hover {
   transform: translateX(-50%);
   width: min(720px, 92%);
   height: 440px;
-  background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.14) 0%, transparent 68%);
+  background: radial-gradient(ellipse at center, rgba(var(--brand-blue-rgb), 0.14) 0%, transparent 68%);
   pointer-events: none;
   z-index: 0
 }
@@ -6067,7 +6076,7 @@ a.blog-card:hover {
   font-weight: 700;
   letter-spacing: 0.14em;
   line-height: 1;
-  color: var(--accent, #3B82F6);
+  color: var(--accent, var(--brand-blue));
   margin-bottom: 22px
 }
 
@@ -6077,7 +6086,7 @@ a.blog-card:hover {
   content: "";
   width: 28px;
   height: 1px;
-  background: linear-gradient(to right, transparent, var(--accent, #3B82F6))
+  background: linear-gradient(to right, transparent, var(--accent, var(--brand-blue)))
 }
 
 .hiw-num::after {
@@ -6136,7 +6145,7 @@ a.blog-card:hover {
   transform: translateX(-50%);
   width: 700px;
   height: 450px;
-  background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.09) 0%, rgba(59, 130, 246, 0.02) 40%, transparent 65%);
+  background: radial-gradient(ellipse at center, rgba(var(--brand-blue-rgb), 0.09) 0%, rgba(var(--brand-blue-rgb), 0.02) 40%, transparent 65%);
   pointer-events: none
 }
 
@@ -6168,7 +6177,7 @@ a.blog-card:hover {
 .footer-tagline {
   font-size: 13px;
   font-weight: 600;
-  color: #60A5FA;
+  color: var(--brand-blue-bright);
 }
 
 .footer-legal {
@@ -6373,7 +6382,7 @@ a.blog-card:hover {
   transform: translateX(-50%);
   width: min(980px, 96vw);
   height: 620px;
-  background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.10) 0%, transparent 66%);
+  background: radial-gradient(ellipse at center, rgba(var(--brand-blue-rgb), 0.10) 0%, transparent 66%);
   pointer-events: none;
   z-index: 0;
 }
@@ -6412,7 +6421,7 @@ a.blog-card:hover {
 
 /* Sole emphasized word - solid brand blue, no gradient */
 .lp-hero-em {
-  color: #3B82F6;
+  color: var(--brand-blue);
 }
 
 .lp-hero-sub {
@@ -6440,9 +6449,9 @@ a.blog-card:hover {
   margin-top: 30px;
 }
 
-/* Dominant CTA - #2563EB keeps white text at 5.2:1 (WCAG AA) */
+/* Dominant CTA uses the deeper brand fill; white-label contrast is checked by scripts/check-brand.mjs. */
 .lp-hero-cta-primary {
-  background: #2563EB;
+  background: var(--brand-blue-hover);
   color: #fff;
   font-size: 15.5px;
   font-weight: 600;
@@ -6555,7 +6564,7 @@ a.blog-card:hover {
   position: absolute;
   z-index: 0;
   inset: -16% -8% -6% -8%;
-  background: radial-gradient(ellipse 72% 62% at 52% 42%, rgba(59, 130, 246, 0.16) 0%, rgba(59, 130, 246, 0.05) 42%, transparent 70%);
+  background: radial-gradient(ellipse 72% 62% at 52% 42%, rgba(var(--brand-blue-rgb), 0.16) 0%, rgba(var(--brand-blue-rgb), 0.05) 42%, transparent 70%);
   filter: blur(8px);
   pointer-events: none;
 }
@@ -6681,7 +6690,7 @@ a.blog-card:hover {
   font-family: 'JetBrains Mono', monospace;
   font-size: 14px;
   font-weight: 700;
-  color: #60A5FA;
+  color: var(--brand-blue-bright);
   font-variant-numeric: tabular-nums;
 }
 
@@ -6698,8 +6707,8 @@ a.blog-card:hover {
   height: 100%;
   width: 86%;
   border-radius: 4px;
-  background: #3B82F6;
-  box-shadow: 0 0 12px rgba(59, 130, 246, 0.55);
+  background: var(--brand-blue);
+  box-shadow: 0 0 12px rgba(var(--brand-blue-rgb), 0.55);
   transform-origin: left center;
   animation: blastFill 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
 }
@@ -6815,7 +6824,7 @@ a.blog-card:hover {
 }
 
 .founding-cta {
-  background: #2563EB;
+  background: var(--brand-blue-hover);
   color: #fff;
   font-size: 16px;
   font-weight: 600;
@@ -6857,7 +6866,7 @@ a.blog-card:hover {
   left: 12px;
   top: -60px;
   z-index: 200;
-  background: #2563EB;
+  background: var(--brand-blue-hover);
   color: #fff;
   padding: 10px 18px;
   border-radius: 8px;
@@ -6905,4 +6914,13 @@ select:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   .btn:active,
   .mobile-cta:active { transform: none; }
+}
+
+/* A real development preview is evidence of the UI, not a customer assessment. */
+.workspace-preview-caption {
+  margin-bottom: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
 }

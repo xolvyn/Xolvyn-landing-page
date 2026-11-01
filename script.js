@@ -297,7 +297,7 @@ async function handleWaitlistStep2() {
   const intentLabels = {
     notify: 'Notify at launch',
     beta: 'Beta tester',
-    founding: 'Founding access — ready to pay'
+    founding: 'Team pilot interest'
   };
   const planLabels = {
     free: 'Free Tier',
@@ -340,9 +340,9 @@ async function handleWaitlistStep2() {
 
       const planText = selectedPlan ? ` for <strong>${planLabels[selectedPlan]}</strong>` : '';
       if (involvement.value === 'founding') {
-        successEl.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" style="flex-shrink:0"><polyline points="20 6 9 17 4 12"/></svg> <span>You're on the <strong>founding access</strong> list${planText}. A founder will reach out directly.</span>`;
+        successEl.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" style="flex-shrink:0"><polyline points="20 6 9 17 4 12"/></svg> <span>You're on the <strong>waitlist</strong>${planText}. We've noted your team's interest in a future pilot.</span>`;
       } else if (involvement.value === 'beta') {
-        successEl.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" style="flex-shrink:0"><polyline points="20 6 9 17 4 12"/></svg> <span>You're in the <strong>beta program</strong>${planText}. We'll reach out with early access soon.</span>`;
+        successEl.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" style="flex-shrink:0"><polyline points="20 6 9 17 4 12"/></svg> <span>You're on the <strong>waitlist</strong>${planText}. We've noted your interest in future beta testing.</span>`;
       } else {
         successEl.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" style="flex-shrink:0"><polyline points="20 6 9 17 4 12"/></svg> <span>You're on the list${planText}. We'll email you at launch.</span>`;
       }

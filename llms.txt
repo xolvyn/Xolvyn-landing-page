@@ -1,39 +1,51 @@
 # Xolvyn
-> One map of your codebase, two jobs: understand it and defend it. Xolvyn maps
-> how every file connects, then helps new engineers onboard in days and reviews
-> every pull request — ranking findings by blast radius and opening the fix as a
-> pull request you merge. Built for your team, not your terminal. Hosted; no
-> install, no binary, no agent required. Private beta; launching 2026.
 
-## What is Xolvyn?
-Xolvyn is codebase intelligence built for engineering teams, powered by one
-AST-based map of every file, dependency, and architecture layer in a codebase.
-It has two pillars. UNDERSTAND: new engineers get a guided path through the
-architecture (built for humans, not agents), seniors get the risk map of what is
-load-bearing, tangled, and fragile, and @mentor answers questions from your real
-dependency graph with actual file paths. DEFEND: every pull request is reviewed
-in GitHub — graded, with security findings ranked by blast radius (severity
-combined with how many files depend on the affected code) — and the fix opened
-as a pull request for human review. A medium-severity bug on a file that 47
-others import outranks a critical bug on an isolated file. Unlike local CLI tools
-that serve one developer's AI agent, Xolvyn serves the team: seats, roles, and a
-dashboard, with no install required.
+> Know your system.
+> Codebase understanding and security analysis for engineering teams.
 
-## Core pages
-- [Home](https://getxolvyn.com): Product overview, features, pricing, FAQ, waitlist.
-- [Blog](https://getxolvyn.com/blog): Code security, dependency graphs, engineering onboarding.
-- [How to Onboard New Engineers in 3 Days](https://getxolvyn.com/articles/onboard-engineers-codebase-3-days): Systematic 3-day framework for cutting new engineer ramp-up time.
-- [Careers](https://getxolvyn.com/careers): Open roles — full-stack and AI/ML developer internships.
+## Company and product
+Xolvyn builds tools that help engineering teams understand and improve their
+software. It is starting with one product, also named Xolvyn: a workspace that
+brings codebase exploration and security analysis together. The company story
+is visible in the homepage's About Xolvyn section; future products are not advertised.
 
-## Key facts
-- Reviews every pull request in GitHub: a grade, security findings, and blast radius, posted as a comment before merge.
-- Auto-Fix opens remediation pull requests on GitHub/GitLab; human review required, nothing merges without approval.
-- Ranks findings by blast radius (severity × number of dependent files), not CVSS alone.
-- AST-based dependency mapping for TypeScript, JavaScript, Python, Go, and Java.
-- 50+ security checks + CVE scanning; OWASP/CWE-aligned; letter grade (A–D) and 0–100 score.
-- Built for teams: runs in the cloud from a browser, no install/binary/agent; seats, roles, and an eng-lead dashboard.
-- @mentor: AI assistant grounded in your real dependency graph, not generic training data.
-- Privacy: shallow clone, in-memory analysis, immediate deletion; OAuth-only; never trains on user code.
-- Free for public repositories; Team and Enterprise tiers.
-- Contact: hello@xolvyn.dev
-- Social: https://x.com/xolvyn | https://github.com/xolvyn | https://www.linkedin.com/company/xolvyn
+## Availability and pricing
+The product is not live. Its waitlist is open while Xolvyn prepares for launch. Join the waitlist on the marketing
+homepage for availability updates or to express pilot interest. Immediate access
+is not guaranteed. Prices, plan entitlements and trials are not published here.
+Joining the waitlist requires no payment.
+
+## The workspace being built
+- Suggested reading routes through connected source files.
+- A system map of directory groups and their import relationships.
+- Area briefs with source references, reader notes and explicit unknowns.
+- Detected security findings with source locations and dependency context.
+- AI interpretations that must be checked against evidence, not treated as fact.
+- Explicit Markdown export of area notes, source references and unanswered questions; not a claim of live team collaboration.
+
+Import relationships are not runtime traces, a cross-file call graph or proof
+of exploitability. No fixed onboarding-time improvement or complete security
+assurance is claimed. Structural analysis supports TypeScript, JavaScript,
+Python, Go and Java; actual coverage depends on the completed analysis.
+
+## Data handling
+Repository analysis uses a temporary server-side clone, with cleanup attempted
+afterward. Signed-in history retains analysis metadata with source-bearing report
+fields removed. Optional source explanations send a chosen excerpt to Gemini
+after separate confirmation. Confirm provider-retention terms before private code.
+Waitlist forms send email and involvement preferences through Web3Forms.
+No compliance certification, model-training restriction or zero-retention
+guarantee is asserted by this summary.
+
+## Public pages
+- [Home](https://getxolvyn.com/): Product outcomes, development preview, how it works, FAQ and waitlist registration.
+- [Example investigation](https://getxolvyn.com/#example): Illustrative account-access investigation, not a verified execution trace.
+- [About Xolvyn](https://getxolvyn.com/#company): The company behind the workspace.
+- [Blog](https://getxolvyn.com/blog): Understanding code and risk.
+- [A practical guide to understanding an unfamiliar codebase](https://getxolvyn.com/articles/onboard-engineers-codebase-3-days): Source-backed investigation, not a three-day guarantee.
+- [Careers](https://getxolvyn.com/careers): Applications remain closed.
+
+Marketing: https://getxolvyn.com/
+Product domain: https://xolvyn.dev (not presented here as a launched public service).
+Contact: hello@xolvyn.dev
+Social: https://x.com/xolvyn | https://github.com/xolvyn | https://www.linkedin.com/company/xolvyn
