@@ -1,0 +1,28 @@
+/* Homepage rhythm: keep adjacent sections distinct without excessive gaps. */
+main > .section--lg { padding-block: 44px; }
+main > .section--lg .section-sub:last-child { margin-bottom: 0; }
+#features .hiw-step { padding-block: 20px; }
+
+/* A quiet, readable note aligned with the surrounding content. */
+#features .section-cite {
+  max-width: none;
+  margin: 12px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  color: rgba(255, 255, 255, .68);
+}
+#features .section-cite a {
+  color: rgba(255, 255, 255, .85);
+  text-decoration-color: rgba(255, 255, 255, .35);
+  text-underline-offset: 3px;
+}
+#features .section-cite a:hover { color: var(--brand-blue-bright); }
+
+/* Match the question's inset on every side of the expanded answer. */
+#faq .faq-item.open .faq-a { padding: 20px 24px 22px; }
+
+@media (max-width: 768px) {
+  main > .section--lg { padding-block: 32px; }
+  #features .hiw-step { padding-block: 14px; }
+  #faq .faq-item.open .faq-a { padding: 18px 20px 20px; }
+}
