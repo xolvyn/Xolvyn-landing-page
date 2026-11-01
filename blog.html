@@ -7,7 +7,7 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="googlebot" content="index,follow">
 
-<title>Xolvyn Blog — Code Security & Architecture Insights</title>
+<title>Xolvyn blog — Understanding code and risk</title>
 <meta name="description" content="Deep dives on code security, dependency graphs, blast-radius analysis, and engineering onboarding. Practical guides for teams building secure software.">
 <meta name="author" content="Xolvyn">
 <link rel="canonical" href="https://getxolvyn.com/blog">
@@ -15,9 +15,9 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getxolvyn.com/blog">
-<meta property="og:title" content="Xolvyn Blog — Code Security & Architecture Insights">
+<meta property="og:title" content="Xolvyn blog — Understanding code and risk">
 <meta property="og:description" content="Practical deep dives on code security, dependency graphs, blast-radius analysis, and engineering onboarding.">
-<meta property="og:image" content="https://getxolvyn.com/og-image.png">
+<meta property="og:image" content="https://getxolvyn.com/assets/brand/og-xolvyn-20261016.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
@@ -26,14 +26,14 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Xolvyn Blog — Code Security & Architecture Insights">
+<meta name="twitter:title" content="Xolvyn blog — Understanding code and risk">
 <meta name="twitter:description" content="Practical deep dives on code security, dependency graphs, blast-radius analysis, and engineering onboarding.">
-<meta name="twitter:image" content="https://getxolvyn.com/og-image.png">
+<meta name="twitter:image" content="https://getxolvyn.com/assets/brand/og-xolvyn-20261016.png">
 
 <!-- Favicons -->
-<link rel="icon" href="/favicon.ico?v=2" sizes="any">
-<link rel="icon" type="image/webp" href="Xolvyn_Mark.webp?v=2">
-<link rel="apple-touch-icon" href="Xolvyn_Mark.png?v=2">
+<link rel="icon" href="/assets/brand/favicon-20261013.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/xolvyn-icon-20261013.svg">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon-20261013.png">
 
 <!-- Structured data -->
 <script type="application/ld+json">
@@ -48,14 +48,14 @@
     "name": "Xolvyn",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://getxolvyn.com/Xolvyn_Mark.png"
+      "url": "https://getxolvyn.com/assets/brand/xolvyn-mark-dark-20261013.png"
     }
   },
   "inLanguage": "en-US",
   "blogPost": [
     {
       "@type": "BlogPosting",
-      "headline": "How to Onboard New Engineers to Any Codebase in 3 Days (Not 3 Weeks)",
+      "headline": "A practical guide to understanding an unfamiliar codebase",
       "url": "https://getxolvyn.com/articles/onboard-engineers-codebase-3-days",
       "datePublished": "2026-01-15",
       "author": { "@type": "Organization", "name": "Xolvyn" }
@@ -79,7 +79,7 @@
 <!-- Self-hosted fonts (same-origin), preloaded -->
 <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jetbrains-mono-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261016">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -89,16 +89,16 @@
 <nav class="navbar" id="navbar">
   <div class="container nav-inner">
     <a href="/" class="nav-logo" aria-label="Xolvyn &mdash; home">
-      <img src="/Xolvyn_Full_Lockup.webp" srcset="/Xolvyn_Full_Lockup.webp 1x, /Xolvyn_Full_Lockup@2x.webp 2x" alt="Xolvyn — AI codebase intelligence platform" class="nav-logo-img" width="1200" height="400">
+      <img src="/assets/brand/xolvyn-logo-dark-small-20261013.svg" alt="" class="nav-logo-img" width="356" height="72">
     </a>
     <div class="nav-links">
       <a href="/#features">Features</a>
-      <a href="/#pricing">Pricing</a>
+      <a href="/#how-it-works">How it works</a>
       <a href="/blog" class="active">Blog</a>
       <a href="/#faq">FAQ</a>
     </div>
     <div class="nav-cta">
-      <a href="/#waitlist" class="btn btn-primary btn-nav">Get Early Access &rarr;</a>
+      <a href="/#waitlist" class="btn btn-primary btn-nav">Join the waitlist &rarr;</a>
     </div>
     <button class="hamburger" aria-label="Menu" id="hamburger-btn">
       <span></span><span></span><span></span>
@@ -108,10 +108,10 @@
 
 <div class="mobile-menu" id="mobile-menu">
   <a href="/#features">Features</a>
-  <a href="/#pricing">Pricing</a>
+  <a href="/#how-it-works">How it works</a>
   <a href="/blog">Blog</a>
   <a href="/#faq">FAQ</a>
-  <a href="/#waitlist" class="mobile-cta">Get Early Access &rarr;</a>
+  <a href="/#waitlist" class="mobile-cta">Join the waitlist &rarr;</a>
 </div>
 
 <main id="main-content" tabindex="-1">
@@ -121,7 +121,7 @@
   <div class="container">
     <div class="blog-header-inner">
       <div class="section-label">// THE XOLVYN BLOG</div>
-      <h1 class="blog-h1">Codebase intelligence, decoded.</h1>
+      <h1 class="blog-h1">Understanding code and risk.</h1>
       <p class="blog-intro">Articles on engineering onboarding, AI for developers, codebase analysis, code security, and the future of how teams understand software. Written by the builders of Xolvyn.</p>
     </div>
   </div>
@@ -135,12 +135,12 @@
       <!-- ARTICLE 1 — Featured -->
       <a href="articles/onboard-engineers-codebase-3-days" class="blog-card blog-card-featured">
         <div class="blog-card-tag">Engineering Onboarding</div>
-        <h2 class="blog-card-title">How to Onboard New Engineers to Any Codebase in 3 Days (Not 3 Weeks)</h2>
-        <p class="blog-card-excerpt">Engineers take 3+ weeks to ship their first PR on a new codebase. Here's the systematic 3-day onboarding process that fixes the real problem: tribal knowledge. A complete framework with exact exercises for each day.</p>
+        <h2 class="blog-card-title">A practical guide to understanding an unfamiliar codebase</h2>
+        <p class="blog-card-excerpt">Choose a concrete question, examine connected files, record evidence and unknowns, and verify your understanding with a small change.</p>
         <div class="blog-card-meta">
           <span class="blog-card-date">Jan 15, 2026</span>
           <span class="blog-card-dot">&middot;</span>
-          <span class="blog-card-read">10 min read</span>
+          <span class="blog-card-read">Practical guide</span>
         </div>
         <span class="blog-card-link">Read article &rarr;</span>
       </a>
@@ -148,7 +148,7 @@
       <!-- Placeholder cards for upcoming articles -->
       <div class="blog-card blog-card-soon">
         <div class="blog-card-tag soon-tag">Coming Soon</div>
-        <h3 class="blog-card-title">Tribal Knowledge: The $30K Tax on Every Engineering Team</h3>
+        <h3 class="blog-card-title">Making codebase knowledge explicit</h3>
         <p class="blog-card-excerpt">Why your codebase is documented in your senior engineers' heads &mdash; and the systematic process for making it explicit.</p>
         <div class="blog-card-meta">
           <span class="blog-card-date">Coming soon</span>
@@ -157,8 +157,8 @@
 
       <div class="blog-card blog-card-soon">
         <div class="blog-card-tag soon-tag">Coming Soon</div>
-        <h3 class="blog-card-title">5 'Load-Bearing Files' Every Codebase Has (And How to Find Yours)</h3>
-        <p class="blog-card-excerpt">Most codebases have 3-5 files that, if broken, take down 80% of the system. Here's how to identify yours.</p>
+        <h3 class="blog-card-title">What import dependencies can and cannot tell you</h3>
+        <p class="blog-card-excerpt">Learn to distinguish source-file dependencies from runtime calls, deployment boundaries and actual change impact.</p>
         <div class="blog-card-meta">
           <span class="blog-card-date">Coming soon</span>
         </div>
@@ -166,8 +166,8 @@
 
       <div class="blog-card blog-card-soon">
         <div class="blog-card-tag soon-tag">Coming Soon</div>
-        <h3 class="blog-card-title">ChatGPT for Code: Why It's Failing Your Team</h3>
-        <p class="blog-card-excerpt">Generic AI assistants guess. Codebase-grounded AI knows. The critical difference between training-data AI and dependency-graph AI.</p>
+        <h3 class="blog-card-title">Checking AI explanations against source evidence</h3>
+        <p class="blog-card-excerpt">How to inspect citations, check assumptions and record what an AI-generated explanation cannot establish.</p>
         <div class="blog-card-meta">
           <span class="blog-card-date">Coming soon</span>
         </div>
@@ -178,8 +178,8 @@
     <!-- Newsletter CTA -->
     <div class="blog-newsletter">
       <div class="blog-newsletter-inner">
-        <h2 class="blog-newsletter-title">Get new articles in your inbox</h2>
-        <p class="blog-newsletter-sub">Join the Xolvyn waitlist and receive our deep-dives on codebase intelligence, AI code tools, and engineering leadership.</p>
+        <h2 class="blog-newsletter-title">Keep up with Xolvyn</h2>
+        <p class="blog-newsletter-sub">Join the waitlist for product availability and updates from the team building Xolvyn.</p>
         <a href="/#waitlist" class="btn btn-primary btn-lg">Join the waitlist &rarr;</a>
       </div>
     </div>
@@ -195,20 +195,21 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="/" class="footer-logo-link" aria-label="Xolvyn &mdash; home">
-          <img src="/Xolvyn_Full_Lockup.webp" srcset="/Xolvyn_Full_Lockup.webp 1x, /Xolvyn_Full_Lockup@2x.webp 2x" alt="Xolvyn — AI codebase intelligence platform" class="footer-logo-img" width="1200" height="400" loading="lazy">
+          <img src="/assets/brand/xolvyn-logo-dark-small-20261013.svg" alt="" class="footer-logo-img" width="356" height="72" loading="lazy">
         </a>
-        <p>One map of your codebase &mdash; onboard new engineers in days and defend every pull request. Built for teams.</p>
+        <p>Know your system. Codebase understanding and security analysis for engineering teams.</p>
         <p class="footer-copy">&copy; 2026 Xolvyn. All rights reserved.</p>
       </div>
       <div>
         <h4>Product</h4>
         <a href="/#features">Features</a>
-        <a href="/#how">How it works</a>
-        <a href="/#pricing">Pricing</a>
+        <a href="/#how-it-works">How it works</a>
+        <a href="/#example">Explore an example</a>
         <a href="/#faq">FAQ</a>
       </div>
       <div>
         <h4>Company</h4>
+        <a href="/#company">About Xolvyn</a>
         <a href="/blog">Blog</a>
         <a href="/careers">Careers</a>
         <a href="/">Home</a>
@@ -223,11 +224,11 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span class="text-blue" style="font-weight:600">Built for engineering teams who give a damn about their codebase.</span>
+      <span class="text-blue" style="font-weight:600">Know your system.</span>
     </div>
   </div>
 </footer>
 
-<script defer src="script.js"></script>
+<script defer src="script.js?v=20261016"></script>
 </body>
 </html>
