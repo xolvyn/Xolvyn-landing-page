@@ -2605,9 +2605,9 @@ img {
 }
 
 .footer-copy {
-  margin-top: 20px !important;
-  color: rgba(255, 255, 255, 0.35) !important;
-  font-size: 13px !important
+  margin-top: 20px;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 13px
 }
 
 .footer h4 {

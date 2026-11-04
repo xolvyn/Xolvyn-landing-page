@@ -12,7 +12,8 @@ for (const name of pages) {
   assert.ok(!/Xolvyn_(?:Full_Lockup|Mark)|\/og-image\.png/.test(html), 'Old artwork reference: '+name);
   assert.ok(html.includes('/assets/brand/xolvyn-logo-dark-small-20261013.svg'), 'Missing approved logo: '+name);
   assert.ok(html.includes('/assets/brand/favicon-20261013.ico'), 'Missing versioned favicon: '+name);
-  assert.ok(html.includes('styles.css?v=20261101'), 'Unversioned stylesheet: '+name);
+  assert.ok(html.includes('styles.css?v=20261102'), 'Unversioned stylesheet: '+name);
+  assert.ok(html.includes('/site-system.css?v=20261102'), 'Missing shared site system: '+name);
   for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(match[1]);
   const base = new URL(name === 'index.html' ? '/' : '/'+name.replace(/\.html$/, ''), 'https://getxolvyn.com');
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
@@ -58,10 +59,11 @@ assert.ok(home.includes('Joining the waitlist requires no payment.'));
 for (const name of pages) assert.ok(!/#pricing|>Pricing<|Pricing comes before launch/.test(fs.readFileSync(path.join(root, name), 'utf8')), 'Removed pricing section linked: '+name);
 for (const id of ['outcome-start', 'outcome-area', 'outcome-security', 'example', 'company']) assert.ok(home.includes('id="'+id+'"'), 'Missing outcome or section: '+id);
 assert.ok(home.indexOf('id="features"') < home.indexOf('id="example"'));
-assert.ok(home.indexOf('id="example"') < home.indexOf('id="how-it-works"'));
-assert.ok(home.indexOf('id="how-it-works"') < home.indexOf('id="company"'));
+assert.ok(home.indexOf('id="features"') < home.indexOf('id="how-it-works"'));
+assert.ok(home.indexOf('id="how-it-works"') < home.indexOf('id="example"'));
+assert.ok(home.indexOf('id="example"') < home.indexOf('id="company"'));
 assert.ok(home.indexOf('id="company"') < home.indexOf('id="faq"'));
-assert.ok(home.includes('These are steps you take in the workspace, not an automatically verified execution sequence or a customer result.'));
+assert.ok(home.includes('Illustrative example, not a customer result or a verified execution sequence.'));
 assert.ok(home.includes('href="/security"') && home.includes('href="/privacy"'));
 assert.ok(!/One workspace\.<br>A shared point of reference\./.test(home), 'Unverified collaboration implication');
 const graph = JSON.parse([...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)][0][1])['@graph'];

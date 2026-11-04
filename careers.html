@@ -54,7 +54,8 @@
 <!-- Self-hosted fonts (same-origin), preloaded -->
 <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jetbrains-mono-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=20261101">
+<link rel="stylesheet" href="/styles.css?v=20261102">
+<link rel="stylesheet" href="/site-system.css?v=20261102">
 <script>document.documentElement.classList.add('js')</script>
 
 <!-- Applications are currently closed. -->
@@ -75,7 +76,7 @@
       <a href="/#faq">FAQ</a>
     </div>
     <div class="nav-cta">
-      <a href="/#waitlist" class="btn btn-primary btn-nav">Join the waitlist &rarr;</a>
+      <a href="/#waitlist" class="btn btn-ghost btn-nav">Join the waitlist &rarr;</a>
     </div>
     <button class="hamburger" aria-label="Menu" id="hamburger-btn" aria-expanded="false" aria-controls="mobile-menu">
       <span></span><span></span><span></span>
@@ -111,9 +112,9 @@
     <span class="text-blue">right now.</span>
   </h1>
 
-  <h2 class="hero-sub fade-up">
+  <p class="hero-sub fade-up">
     Thanks to everyone who applied &mdash; we've closed applications for both our internship roles. We'll update this page when we're hiring again. In the meantime, feel free to follow us to stay in the loop.
-  </h2>
+  </p>
 
 </div>
 </section>
@@ -126,13 +127,13 @@
     <p class="section-sub fade-up">Applications are closed. Previous role descriptions are retained below for reference; this page is not an invitation to apply. Follow us on <a href="https://x.com/xolvyn" target="_blank" rel="noopener" style="color:var(--brand-blue-bright)">X</a> or <a href="https://www.linkedin.com/company/xolvyn" target="_blank" rel="noopener" style="color:var(--brand-blue-bright)">LinkedIn</a> to hear when we open new roles.</p>
 
     <div class="roles-list">
-      <article class="role-card role-card-closed fade-up">
-        <div class="role-card-head">
-          <h3 class="role-title">Full-Stack Developer</h3>
-          <div class="role-tags">
+      <details class="role-card role-card-closed fade-up">
+        <summary class="role-card-head">
+          <h3 class="role-title">Full-Stack Developer
             <span class="role-tag role-tag-closed">Closed</span>
-          </div>
-        </div>
+          </h3>
+        </summary>
+        <div class="role-archive-content">
         <p class="role-tagline">You'll work on real features that ship to real users &mdash; the web app, the integrations, and the self-contained pieces that make Xolvyn feel alive. You'll build new things and help keep the existing ones sharp, with the founder right there to pair with and unblock you.</p>
 
         <div class="role-col role-do">
@@ -148,15 +149,16 @@
         <div class="role-actions">
           <button class="btn btn-disabled" type="button" disabled>Applications closed</button>
         </div>
-      </article>
-
-      <article class="role-card role-card-closed fade-up">
-        <div class="role-card-head">
-          <h3 class="role-title">AI/ML Developer</h3>
-          <div class="role-tags">
-            <span class="role-tag role-tag-closed">Closed</span>
-          </div>
         </div>
+      </details>
+
+      <details class="role-card role-card-closed fade-up">
+        <summary class="role-card-head">
+          <h3 class="role-title">AI/ML Developer
+            <span class="role-tag role-tag-closed">Closed</span>
+          </h3>
+        </summary>
+        <div class="role-archive-content">
         <p class="role-tagline">This role focused on AI-assisted code understanding, source-grounded explanations, evaluation and the infrastructure needed to make those features reliable. It does not imply that Xolvyn has trained or released a proprietary language model.</p>
 
         <div class="role-col role-do">
@@ -173,7 +175,8 @@
         <div class="role-actions">
           <button class="btn btn-disabled" type="button" disabled>Applications closed</button>
         </div>
-      </article>
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -182,10 +185,12 @@
 <section class="section" id="challenge" aria-labelledby="challenge-heading">
   <div class="container">
     <div class="section-label fade-up">// THE APPLICATION</div>
-    <h2 class="section-title fade-up" id="challenge-heading">This challenge is no longer accepting submissions.</h2>
+    <h2 class="section-title fade-up" id="challenge-heading">Previous application challenge.</h2>
     <p class="section-sub fade-up">We used this exercise during our hiring round. It's preserved here for transparency &mdash; it shows the kind of thinking we value.</p>
 
-    <div class="challenge-card challenge-card-closed fade-up">
+    <details class="challenge-card challenge-card-closed fade-up">
+      <summary class="archive-summary">View the archived challenge</summary>
+      <div class="role-archive-content">
       <div class="challenge-badge">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         ~60&ndash;90 minutes &middot; closed
@@ -196,12 +201,13 @@
       <div class="challenge-meta">
         <button class="btn btn-disabled" type="button" disabled>Applications closed</button>
       </div>
-    </div>
+      </div>
+    </details>
   </div>
 </section>
 
 <!-- ===== VIEW-SOURCE EASTER EGG (disabled — applications closed) ===== -->
-<section class="section">
+<section class="section careers-secret">
   <div class="container">
     <div class="secret-reveal" id="secret">
       <div class="secret-card">
@@ -224,7 +230,7 @@
         <a href="/" class="footer-logo-link" aria-label="Xolvyn — home">
           <img src="/assets/brand/xolvyn-logo-dark-small-20261013.svg" alt="" class="footer-logo-img" width="356" height="72" loading="lazy">
         </a>
-        <p>Know your system. AI products for teams working with complex technology.</p>
+        <p>AI products for teams working with complex technology.</p>
         <p class="footer-copy">&copy; 2026 Xolvyn. All rights reserved.</p>
       </div>
       <div>
@@ -250,7 +256,6 @@
       </div>
     </div>
     <div class="footer-bottom"><div class="footer-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/security">Security</a></div>
-      <span class="text-blue" style="font-weight:600">Know your system.</span>
     </div>
   </div>
 </footer>

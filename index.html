@@ -162,8 +162,9 @@
 <!-- Self-hosted fonts (same-origin), preloaded -->
 <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jetbrains-mono-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=20261101">
-<link rel="stylesheet" href="/landing-spacing-20261101.css">
+<link rel="stylesheet" href="/styles.css?v=20261102">
+<link rel="stylesheet" href="/site-system.css?v=20261102">
+<link rel="stylesheet" href="/landing-spacing-20261101.css?v=20261102-system">
     <link rel="stylesheet" href="/hero-brand-20261018.css?v=20261101-message">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -253,43 +254,46 @@
 
 <!-- ===== SECTION 4 — WHAT XOLVYN DOES ===== -->
 <section class="section section--lg" id="features" aria-labelledby="cap-heading">
-  <div class="container">
-    <div class="section-label fade-up">// OUR FIRST PRODUCT</div>
-    <h2 class="section-title fade-up" id="cap-heading">Explore the code. Investigate the findings.</h2>
-    <p class="section-sub fade-up">A place to start reading, a map of file dependencies, and security findings in context. For developers joining a team, taking over a project, or working in an unfamiliar part of a large codebase.</p>
-
-    <div class="hiw-steps fade-up">
-      <article class="hiw-step"><h3 id="outcome-start">Find where to start.</h3><p>Follow a suggested reading route through connected files and inspect the source.</p></article>
-      <article class="hiw-step"><h3 id="outcome-area">Understand an unfamiliar area.</h3><p>Explore its files and dependencies, and check AI interpretations against the source.</p></article>
-      <article class="hiw-step"><h3 id="outcome-security">Investigate security findings.</h3><p>Inspect flagged code and dependency vulnerabilities alongside affected files.</p></article>
+  <div class="container product-story">
+    <div class="product-story-intro">
+      <div class="section-label">// OUR FIRST PRODUCT</div>
+      <h2 class="section-title" id="cap-heading">Understand a codebase. Investigate what matters.</h2>
+      <p class="section-sub">A workspace in development for exploring unfamiliar code and investigating security findings alongside the source.</p>
     </div>
-    <p class="section-cite">AI explanations are interpretations, not verified facts. <a href="/security">Review data handling ↗</a></p>
+    <div class="product-story-detail" id="how-it-works">
+      <div class="product-rows">
+        <article class="product-row"><span class="product-row-number" aria-hidden="true">01</span><div><h3 id="outcome-start">Find your starting point.</h3><p>Follow a suggested reading route through connected files.</p></div></article>
+        <article class="product-row"><span class="product-row-number" aria-hidden="true">02</span><div><h3 id="outcome-area">Follow the connections.</h3><p>Explore dependencies alongside the source.</p></div></article>
+        <article class="product-row"><span class="product-row-number" aria-hidden="true">03</span><div><h3 id="outcome-security">Review security findings.</h3><p>Investigate findings in context and inspect affected files.</p></div></article>
+      </div>
+      <p class="product-meta">GitHub and GitLab repositories &middot; Private access requires authorization.</p>
+      <p class="product-meta">AI explanations are interpretations, not verified facts. <a href="/security">Review data handling <span aria-hidden="true">↗</span></a></p>
+    </div>
   </div>
 </section>
-<section class="section section--lg" id="example" aria-labelledby="example-heading"><div class="container">
-  <div class="section-label">// EXAMPLE INVESTIGATION</div><h2 class="section-title" id="example-heading">How is account access checked?</h2>
-  <p class="section-sub">These are steps you take in the workspace, not an automatically verified execution sequence or a customer result.</p>
-  <p class="section-sub">Explore the relevant area, read the access checks, and follow imports to related files. Inspect any finding at its source and record unanswered questions. A dependency is a reading lead, not proof of a runtime call.</p>
-</div></section>
-<section class="section section--lg" id="how-it-works" aria-labelledby="hiw-heading"><div class="container">
-  <div class="section-label">// HOW IT WORKS</div><h2 class="section-title" id="hiw-heading">From a repository URL to a place to start.</h2>
-  <p class="section-sub">Choose a GitHub or GitLab repository, explore the resulting file map, and review findings alongside the source. Private repositories require authorized access.</p>
+<section class="section section--lg" id="example" aria-labelledby="example-heading">
+  <div class="container example-story">
+    <div><div class="section-label">// AN EXAMPLE QUESTION</div><h2 class="section-title" id="example-heading">How is account access checked?</h2></div>
+    <div>
+      <p class="example-intro">One way to explore the question:</p>
+      <ol class="example-route"><li>Find the relevant area.</li><li>Read the access checks.</li><li>Follow related files.</li></ol>
+      <p class="example-note">Illustrative example, not a customer result or a verified execution sequence. Dependencies are reading leads, not proof of runtime calls.</p>
+    </div>
   </div>
 </section>
 
 <!-- ===== COMPANY — one company, one product ===== -->
 <section class="section section--lg" id="company" aria-labelledby="company-heading">
-  <div class="container">
-    <div class="section-label fade-up">// ABOUT XOLVYN</div>
-    <h2 class="section-title fade-up" id="company-heading">Building for a more complex world.</h2>
-    <p class="section-sub fade-up">Xolvyn is building AI products that help teams understand their technology and put it to better use. Our first product, in development, brings codebase exploration and security analysis into one workspace.</p>
-    <a class="btn btn-ghost fade-up" href="mailto:hello@xolvyn.dev">Talk to the Xolvyn team &rarr;</a>
+  <div class="container company-story">
+    <div><div class="section-label">// ABOUT XOLVYN</div><h2 class="section-title" id="company-heading">Building for a more complex world.</h2></div>
+    <div><p class="section-sub">Xolvyn is building AI products that help teams understand their technology and put it to better use. Our first product, in development, brings codebase exploration and security analysis into one workspace.</p>
+    <a class="company-contact" href="mailto:hello@xolvyn.dev">Talk to the Xolvyn team <span aria-hidden="true">↗</span></a></div>
   </div>
 </section>
 
 <!-- ===== SECTION 7 — FAQ ===== -->
 <section class="section section--lg" id="faq" aria-labelledby="faq-heading">
-  <div class="container">
+  <div class="container faq-layout">
     <h2 class="section-title fade-up" id="faq-heading">Frequently asked questions</h2>
 
     <div class="faq-list fade-up">
@@ -330,8 +334,8 @@
   <div class="container">
     <div class="cta-band-inner">
       <div class="cta-band-glow" aria-hidden="true"></div>
-      <h2 class="section-title fade-up" style="text-align:center;max-width:640px;margin:0 auto 16px">Join the Xolvyn waitlist.</h2>
-      <p class="section-sub fade-up" style="text-align:center;margin:0 auto 40px">Xolvyn is not live yet. Leave your email for launch updates and tell us if you would like to hear about future testing or team pilots.</p>
+      <h2 class="section-title fade-up">Join the Xolvyn waitlist.</h2>
+      <p class="section-sub fade-up">Xolvyn is not live yet. Leave your email for launch updates and tell us if you would like to hear about future testing or team pilots.</p>
 
       <!-- Email form -->
       <div class="waitlist-form fade-up" id="waitlist-form-main">
@@ -496,7 +500,7 @@
   </div>
 </div>
 
-<script defer src="script.js?v=20261101"></script>
-<script defer src="/hero-cut-touch-20261030.js?v=20261101-auto"></script>
+<script defer src="script.js?v=20261102-nav"></script>
+<script defer src="/hero-cut-touch-20261030.js?v=20261102-scroll"></script>
 </body>
 </html>

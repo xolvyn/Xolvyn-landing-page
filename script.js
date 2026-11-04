@@ -1,9 +1,20 @@
 // ===== NAVBAR SCROLL =====
 const navbar = document.getElementById('navbar');
 if (navbar) {
+  const hero = document.querySelector('.brand-hero');
+  const navAction = navbar.querySelector('.nav-cta');
+  const updateHeroAction = () => {
+    if (!hero || !navAction) return;
+    const heroStillVisible = hero.getBoundingClientRect().bottom > navbar.getBoundingClientRect().bottom;
+    navbar.classList.toggle('hero-cta-hidden', heroStillVisible && !navAction.contains(document.activeElement));
+  };
   window.addEventListener('scroll', () => {
     navbar.classList.toggle('scrolled', window.scrollY > 60);
-  });
+    updateHeroAction();
+  }, { passive: true });
+  window.addEventListener('resize', updateHeroAction);
+  if (navAction) navAction.addEventListener('focusout', () => requestAnimationFrame(updateHeroAction));
+  updateHeroAction();
 }
 
 // ===== MODAL SYSTEM =====

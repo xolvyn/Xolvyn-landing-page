@@ -108,7 +108,8 @@
 <!-- Self-hosted fonts (same-origin), preloaded -->
 <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jetbrains-mono-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=20261101">
+<link rel="stylesheet" href="/styles.css?v=20261102">
+<link rel="stylesheet" href="/site-system.css?v=20261102">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -127,7 +128,7 @@
       <a href="/#faq">FAQ</a>
     </div>
     <div class="nav-cta">
-      <a href="/#waitlist" class="btn btn-primary btn-nav">Join the waitlist &rarr;</a>
+      <a href="/#waitlist" class="btn btn-ghost btn-nav">Join the waitlist &rarr;</a>
     </div>
     <button class="hamburger" aria-label="Menu" id="hamburger-btn" aria-expanded="false" aria-controls="mobile-menu">
       <span></span><span></span><span></span>
@@ -193,8 +194,9 @@
 
       <h2 id="source">3. Read what the source actually establishes</h2>
       <p>For a relevant declaration, inspect its inputs, return values, visible checks, error handling and delegation to dependencies. Ask what the excerpt establishes and what is still outside it.</p>
-      <div class="article-table-wrap"><table class="article-table">
-        <thead><tr><th>Question</th><th>Evidence to inspect</th><th>What remains to confirm</th></tr></thead>
+      <p class="table-scroll-hint" id="evidence-table-hint">Scroll the table horizontally to compare all three columns.</p>
+      <div class="article-table-wrap" tabindex="0" role="region" aria-label="Source investigation evidence" aria-describedby="evidence-table-hint"><table class="article-table">
+        <thead><tr><th scope="col">Question</th><th scope="col">Evidence to inspect</th><th scope="col">What remains to confirm</th></tr></thead>
         <tbody>
           <tr><td>What goes into this function?</td><td>Parameters, local reads and validation</td><td>Who supplies these values, and under which configuration?</td></tr>
           <tr><td>What does it return or change?</td><td>Return statements and visible writes</td><td>Downstream interpretation and runtime side effects</td></tr>
@@ -240,7 +242,7 @@
         <a href="/" class="footer-logo-link" aria-label="Xolvyn &mdash; home">
           <img src="/assets/brand/xolvyn-logo-dark-small-20261013.svg" alt="" class="footer-logo-img" width="356" height="72" loading="lazy">
         </a>
-        <p>Know your system. AI products for teams working with complex technology.</p>
+        <p>AI products for teams working with complex technology.</p>
         <p class="footer-copy">&copy; 2026 Xolvyn. All rights reserved.</p>
       </div>
       <div>
@@ -267,7 +269,6 @@
       </div>
     </div>
     <div class="footer-bottom"><div class="footer-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/security">Security</a></div>
-      <span class="text-blue" style="font-weight:600">Know your system.</span>
     </div>
   </div>
 </footer>

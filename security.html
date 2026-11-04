@@ -1,3 +1,44 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Security and data handling — Xolvyn</title><meta name="description" content="Pre-launch summary of repository analysis and data handling in Xolvyn."><link rel="canonical" href="https://getxolvyn.com/security"><link rel="icon" href="/assets/brand/favicon-20261013.ico?v=20261101" sizes="any"><link rel="stylesheet" href="/styles.css?v=20261101"></head>
-<body><header class="container" style="padding-top:32px"><a href="/" aria-label="Xolvyn home"><img src="/assets/brand/xolvyn-logo-dark-small-20261013.svg" width="178" height="36" alt=""></a></header><main class="section section--lg"><article class="container policy-content"><h1>Security and data handling</h1><p>Pre-launch processing summary</p><h2>Repository analysis</h2><p>Analysis uses a temporary server-side clone. Cleanup is attempted after analysis; crashes and cleanup failures mean immediate deletion cannot be guaranteed. Signed-in history saves analysis metadata with source-bearing report fields removed; this is not a claim that the entire data lifecycle has been independently audited.</p><h2>AI processing and access</h2><p>AI features process repository context. Optional source explanations send a selected excerpt and filename to Gemini after separate confirmation. Ask about provider-retention terms before sharing private code. Private repository workflows require authorized provider access.</p><h2>Limits</h2><p>Available checks are not a complete security assessment and do not establish runtime exploitability. Contact <a href="mailto:hello@xolvyn.dev">hello@xolvyn.dev</a> for data-handling questions or deployment requirements.</p><p><a href="/privacy">Privacy information</a> · <a href="/">Home</a></p></article></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security and data handling — Xolvyn</title>
+<meta name="description" content="Pre-launch summary of repository analysis and data handling in Xolvyn.">
+<link rel="canonical" href="https://getxolvyn.com/security">
+<link rel="icon" href="/assets/brand/favicon-20261013.ico?v=20261101" sizes="any">
+<link rel="stylesheet" href="/styles.css?v=20261102">
+<link rel="stylesheet" href="/site-system.css?v=20261102">
+</head>
+<body class="policy-page">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="container policy-header">
+<a href="/" aria-label="Xolvyn home">
+<img src="/assets/brand/xolvyn-logo-dark-small-20261013.svg" width="178" height="36" alt="">
+</a>
+</header>
+<main class="section section--lg" id="main-content" tabindex="-1">
+<article class="container policy-content">
+<h1>Security and data handling</h1>
+<p>Pre-launch processing summary</p>
+<h2>Repository analysis</h2>
+<p>Analysis uses a temporary server-side clone. Cleanup is attempted after analysis; crashes and cleanup failures mean immediate deletion cannot be guaranteed. Signed-in history saves analysis metadata with source-bearing report fields removed; this is not a claim that the entire data lifecycle has been independently audited.</p>
+<h2>AI processing and access</h2>
+<p>AI features process repository context. Optional source explanations send a selected excerpt and filename to Gemini after separate confirmation. Ask about provider-retention terms before sharing private code. Private repository workflows require authorized provider access.</p>
+<h2>Limits</h2>
+<p>Available checks are not a complete security assessment and do not establish runtime exploitability. Contact <a href="mailto:hello@xolvyn.dev">hello@xolvyn.dev</a> for data-handling questions or deployment requirements.</p>
+<p>
+<a href="/privacy">Privacy information</a> · <a href="/">Home</a>
+</p>
+</article>
+</main>
+<footer class="container policy-footer">
+<nav aria-label="Policy navigation">
+<a href="/">Home</a>
+<a href="/privacy">Privacy</a>
+<a href="/terms">Terms</a>
+<a href="/security" aria-current="page">Security</a>
+</nav>
+</footer>
+</body>
+</html>
