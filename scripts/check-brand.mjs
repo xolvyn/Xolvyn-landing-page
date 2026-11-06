@@ -12,8 +12,14 @@ for (const name of pages) {
   assert.ok(!/Xolvyn_(?:Full_Lockup|Mark)|\/og-image\.png/.test(html), 'Old artwork reference: '+name);
   assert.ok(html.includes('/assets/brand/xolvyn-logo-dark-small-20261013.svg'), 'Missing approved logo: '+name);
   assert.ok(html.includes('/assets/brand/favicon-20261013.ico'), 'Missing versioned favicon: '+name);
-  assert.ok(html.includes('styles.css?v=20261102'), 'Unversioned stylesheet: '+name);
-  assert.ok(html.includes('/site-system.css?v=20261102'), 'Missing shared site system: '+name);
+  assert.ok(html.includes('styles.css?v=20261106'), 'Unversioned stylesheet: '+name);
+  assert.ok(html.includes('/site-system.css?v=20261106'), 'Missing shared site system: '+name);
+  assert.ok(html.includes('href="/assets/brand/favicon-96-20261105.png" sizes="96x96"'), 'Missing high-resolution favicon: '+name);
+  for (const script of html.matchAll(/<script\b[^>]*src="([^"]+)"/g)) {
+    if (new URL(script[1], 'https://getxolvyn.com/').pathname === '/script.js') {
+      assert.equal(script[1], '/script.js?v=20261102-nav', 'Shared-script release reference: '+name);
+    }
+  }
   for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(match[1]);
   const base = new URL(name === 'index.html' ? '/' : '/'+name.replace(/\.html$/, ''), 'https://getxolvyn.com');
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
@@ -78,6 +84,23 @@ assert.ok(!fs.existsSync(path.join(root, 'pricing.html')), 'Do not publish prici
 assert.equal(fs.readFileSync(path.join(root, 'favicon.ico')).compare(fs.readFileSync(path.join(root, 'assets/brand/favicon-20261013.ico'))), 0);
 const social = fs.readFileSync(path.join(root, 'assets/brand/og-xolvyn-company-20261101.png'));
 assert.equal(social.readUInt32BE(16), 1200); assert.equal(social.readUInt32BE(20), 630);
+const icon = fs.readFileSync(path.join(root, 'assets/brand/favicon-96-20261105.png'));
+assert.equal(icon.readUInt32BE(16), 96); assert.equal(icon.readUInt32BE(20), 96);
+for (const media of home.matchAll(/<source\b[^>]*srcset="([^"]+)"/g)) {
+  for (const candidate of media[1].split(',')) {
+    const relative = candidate.trim().split(/\s+/)[0].replace(/^\//, '');
+    const target = path.resolve(root, relative);
+    assert.ok(target.startsWith(root + path.sep) && fs.existsSync(target), 'Missing responsive asset: '+relative);
+    assert.ok(fs.statSync(target).size < 300_000, 'Hero image exceeds project delivery budget: '+relative);
+  }
+}
+assert.equal((home.match(/type="image\/avif"/g) || []).length, 12, 'Every art fragment needs a modern-format source');
+assert.equal((home.match(/fetchpriority="high"/g) || []).length, 1, 'Prioritize one shared hero resource');
+assert.ok(article.includes('id="worked-example"') && article.includes('2c1b30d0503cfb064f1cb252e6614a06915a362a'), 'Missing pinned-source investigation');
+assert.ok(article.includes('The upstream tests were not executed for this article.'), 'Keep the example verification scope explicit');
+const articleGraph = [...article.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+assert.equal(articleGraph.find(item => item['@type'] === 'BlogPosting').dateModified, '2026-11-05');
+assert.ok(article.includes('Updated Nov 5, 2026'), 'Visible article date must match its metadata');
 for (const name of ['xolvyn-logo-dark-20261013.svg', 'xolvyn-logo-dark-small-20261013.svg', 'xolvyn-icon-20261013.svg']) {
   const svg = fs.readFileSync(path.join(root, 'assets/brand', name), 'utf8');
   assert.ok(svg.includes('viewBox=') && svg.includes('#2E7BFF'));

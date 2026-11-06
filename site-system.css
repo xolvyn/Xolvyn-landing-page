@@ -105,7 +105,7 @@
 .footer-grid { gap: var(--site-space-5); margin-bottom: var(--site-space-5); }
 .footer-brand p, .footer .footer-copy { color: var(--site-caption); font-size: var(--site-small-size); line-height: var(--site-small-leading); }
 .footer .footer-copy { margin-top: var(--site-space-3); }
-.footer h4 { margin-bottom: var(--site-space-2); color: var(--site-caption); font-size: var(--site-label-size); line-height: 18px; font-weight: 500; }
+.footer h2 { margin-bottom: var(--site-space-2); color: var(--site-caption); font-size: var(--site-label-size); line-height: 18px; font-weight: 500; }
 .footer a, .footer-grid .footer-modal-btn { color: var(--site-muted); font-size: var(--site-small-size); line-height: var(--site-small-leading); min-height: 44px; padding-block: 11px; overflow-wrap: anywhere; }
 .footer .footer-logo-link { width: fit-content; padding: 0; min-height: 44px; }
 .footer-bottom { padding-top: var(--site-space-3); border-color: var(--site-border); }
@@ -200,7 +200,7 @@ details[open] > .role-card-head::after, details[open] > .archive-summary::after 
   .footer-brand p { max-width: 40ch; margin-inline: 0; }
   .footer-bottom { align-items: flex-start; text-align: left; }
   .footer-legal { flex-wrap: wrap; justify-content: flex-start; gap: var(--site-space-4); }
-  .footer h4 { margin-bottom: var(--site-space-1); }
+  .footer h2 { margin-bottom: var(--site-space-1); }
   .blog-header, .article, .careers-hero { padding-top: 112px; }
   .blog-header { padding-bottom: var(--site-space-5); }
   .blog-card, .blog-card-featured { padding: var(--site-space-4); }

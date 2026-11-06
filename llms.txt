@@ -32,7 +32,10 @@ Repository analysis uses a temporary server-side clone, with cleanup attempted
 afterward. Signed-in history retains analysis metadata with source-bearing report
 fields removed. Optional source explanations send a chosen excerpt to Gemini
 after separate confirmation. Confirm provider-retention terms before private code.
-Waitlist forms send email and involvement preferences through Web3Forms.
+Waitlist forms send email, involvement preferences and a submission timestamp
+through Web3Forms to the founder's inbox. Inbox messages have no fixed automatic
+deletion date. Contact hello@xolvyn.dev to stop updates or request removal;
+Web3Forms' own processing and retention are described in its privacy information.
 No compliance certification, model-training restriction or zero-retention
 guarantee is asserted by this summary.
 

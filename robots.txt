@@ -2,16 +2,20 @@
 User-agent: *
 Allow: /
 
-# AI search / answer engines — explicitly allow for AI visibility
-User-agent: GPTBot
-Allow: /
+# Search retrieval and user-initiated browsing
+# These permissions do not guarantee indexing or inclusion in AI answers.
 User-agent: OAI-SearchBot
 Allow: /
 User-agent: ChatGPT-User
 Allow: /
-User-agent: ClaudeBot
-Allow: /
 User-agent: PerplexityBot
+Allow: /
+
+# Model training, development and other reuse controls are separate from search.
+# Existing permissions are preserved; changes require an explicit policy decision.
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
 Allow: /
 User-agent: Google-Extended
 Allow: /
