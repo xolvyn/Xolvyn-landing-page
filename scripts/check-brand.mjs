@@ -13,7 +13,7 @@ for (const name of pages) {
   assert.ok(html.includes('/assets/brand/xolvyn-logo-dark-small-20261013.svg'), 'Missing approved logo: '+name);
   assert.ok(html.includes('/assets/brand/favicon-20261013.ico'), 'Missing versioned favicon: '+name);
   assert.ok(html.includes('styles.css?v=20261106'), 'Unversioned stylesheet: '+name);
-  assert.ok(html.includes('/site-system.css?v=20261106'), 'Missing shared site system: '+name);
+  assert.ok(html.includes('/site-system.css?v=20261106-footer'), 'Missing shared site system: '+name);
   assert.ok(html.includes('href="/assets/brand/favicon-96-20261105.png" sizes="96x96"'), 'Missing high-resolution favicon: '+name);
   for (const script of html.matchAll(/<script\b[^>]*src="([^"]+)"/g)) {
     if (new URL(script[1], 'https://getxolvyn.com/').pathname === '/script.js') {

@@ -105,7 +105,7 @@
 .footer-grid { gap: var(--site-space-5); margin-bottom: var(--site-space-5); }
 .footer-brand p, .footer .footer-copy { color: var(--site-caption); font-size: var(--site-small-size); line-height: var(--site-small-leading); }
 .footer .footer-copy { margin-top: var(--site-space-3); }
-.footer h2 { margin-bottom: var(--site-space-2); color: var(--site-caption); font-size: var(--site-label-size); line-height: 18px; font-weight: 500; }
+.footer h2 { margin-bottom: var(--site-space-2); color: var(--site-text); font-size: var(--site-label-size); line-height: 18px; font-weight: 700; }
 .footer a, .footer-grid .footer-modal-btn { color: var(--site-muted); font-size: var(--site-small-size); line-height: var(--site-small-leading); min-height: 44px; padding-block: 11px; overflow-wrap: anywhere; }
 .footer .footer-logo-link { width: fit-content; padding: 0; min-height: 44px; }
 .footer-bottom { padding-top: var(--site-space-3); border-color: var(--site-border); }
