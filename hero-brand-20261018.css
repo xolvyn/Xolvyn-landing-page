@@ -101,7 +101,7 @@
   .brand-hero h1 { font-size: clamp(46px, 6.3vw, 62px); }
 }
 @media (max-width: 700px) {
-  .brand-hero { padding: 110px 0 45px; }
+  .brand-hero { min-height: 0; padding: 110px 0 var(--site-space-4); }
   .brand-hero-layout { display: flex; flex-direction: column; align-items: stretch; gap: 28px; }
   .brand-hero-eyebrow { margin-bottom: 26px; font-size: 11px; }
   .brand-hero h1 { font-size: clamp(36px, 9vw, 56px); line-height: 1.1; letter-spacing: -.05em; }
@@ -110,8 +110,13 @@
   .brand-hero-actions { margin-top: 25px; }
   .brand-hero-cta.btn { min-height: 50px; font-size: 14px; gap: 24px; }
   .brand-hero-note { font-size: 11px; margin-top: 14px; }
-  .hero-cut { width: min(100%, 310px); align-self: center; margin: 0; transform: none; }
-  .cut-reveal { padding: 7% 4% 21% 9%; }
+  .hero-cut { width: min(100%, 310px); aspect-ratio: auto; align-self: center; margin: 0; transform: none; }
+  .cut-reveal { position: relative; inset: auto; justify-content: flex-start; padding: var(--site-space-4) 4% var(--site-space-3) 9%; }
+  /* Keep the fragment canvas stable while only its outer frame contracts. */
+  .hero-cut.cut-touch-ready { height: var(--cut-art-height); transition: height 650ms cubic-bezier(.22,1,.36,1) 1850ms; }
+  .hero-cut.cut-touch-ready.is-open { height: var(--cut-message-height); }
+  .hero-cut.cut-touch-ready :is(.cut-half, .cut-art) { height: var(--cut-art-height); bottom: auto; }
+  .brand-hero + #features { padding-top: var(--site-space-4); }
   .cut-message-premise { font-size: 16px; margin-bottom: 12px; }
   .cut-message-problem { font-size: 30px; }
   .cut-message-detail { margin-top: 20px; font-size: 12px; line-height: 1.85; }
@@ -124,7 +129,7 @@
   .cut-message-part { opacity: 1; transform: none; transition: none; }
   .cut-shine { animation: none; }
 }
-/* Enhanced touch devices start closed and open explicitly on tap. */
+/* Enhanced touch devices start closed and open when reached by scrolling. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-cut.cut-touch-ready .cut-half { opacity: 1; }
   .hero-cut.cut-touch-ready .cut-piece { transition: transform 1200ms cubic-bezier(.3,.05,.2,1), opacity 650ms ease; }

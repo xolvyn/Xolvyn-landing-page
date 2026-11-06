@@ -6,6 +6,14 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let opened = false;
   let ticking = false;
+  function measureMobileFrame() {
+    if (!matchMedia('(max-width: 700px)').matches) return;
+    const art = cut.querySelector('.cut-art')?.viewBox.baseVal;
+    const message = cut.querySelector('.cut-reveal');
+    if (!art?.width || !message) return;
+    cut.style.setProperty('--cut-art-height', (cut.clientWidth * art.height / art.width) + 'px');
+    cut.style.setProperty('--cut-message-height', message.offsetHeight + 'px');
+  }
   function onScroll() {
     if (ticking) return;
     ticking = true;
@@ -26,6 +34,7 @@
     window.removeEventListener('scroll', onScroll);
     cut.setAttribute('tabindex', touch.matches ? '-1' : '0');
     cut.classList.remove('cut-touch-ready', 'is-open');
+    measureMobileFrame();
     if (!touch.matches || reduced.matches) return;
     if (opened) { cut.classList.add('cut-touch-ready', 'is-open'); return; }
     cut.classList.add('cut-touch-ready');
@@ -33,5 +42,7 @@
   }
   touch.addEventListener('change', updateAvailability);
   reduced.addEventListener('change', updateAvailability);
+  window.addEventListener('resize', measureMobileFrame, { passive: true });
+  document.fonts?.ready.then(measureMobileFrame);
   updateAvailability();
 })();

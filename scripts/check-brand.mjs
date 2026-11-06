@@ -34,6 +34,11 @@ for (const name of pages) {
   }
 }
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+for (const name of ['index.html', 'blog.html', 'careers.html', 'articles/onboard-engineers-codebase-3-days.html']) {
+  const html = fs.readFileSync(path.join(root, name), 'utf8');
+  const menu = html.match(/<div class="mobile-menu"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(menu && !menu.includes('waitlist'), 'Mobile menu must not duplicate the waitlist action: '+name);
+}
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
 const article = fs.readFileSync(path.join(root, 'articles/onboard-engineers-codebase-3-days.html'), 'utf8');
 assert.ok(!/"@type"\s*:\s*"FAQPage"/.test(article), 'Article must not publish invisible FAQ schema');
