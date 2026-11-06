@@ -17,7 +17,7 @@ for (const name of pages) {
   assert.ok(html.includes('href="/assets/brand/favicon-96-20261105.png" sizes="96x96"'), 'Missing high-resolution favicon: '+name);
   for (const script of html.matchAll(/<script\b[^>]*src="([^"]+)"/g)) {
     if (new URL(script[1], 'https://getxolvyn.com/').pathname === '/script.js') {
-      assert.equal(script[1], '/script.js?v=20261102-nav', 'Shared-script release reference: '+name);
+      assert.equal(script[1], '/script.js?v=20261106-nav', 'Shared-script release reference: '+name);
     }
   }
   for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(match[1]);
@@ -38,6 +38,8 @@ for (const name of ['index.html', 'blog.html', 'careers.html', 'articles/onboard
   const html = fs.readFileSync(path.join(root, name), 'utf8');
   const menu = html.match(/<div class="mobile-menu"[^>]*>([\s\S]*?)<\/div>/)?.[1];
   assert.ok(menu && !menu.includes('waitlist'), 'Mobile menu must not duplicate the waitlist action: '+name);
+  const nav = html.match(/<nav class="navbar"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(nav && !nav.includes('waitlist'), 'Navbar must not contain a waitlist action: '+name);
 }
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
 const article = fs.readFileSync(path.join(root, 'articles/onboard-engineers-codebase-3-days.html'), 'utf8');

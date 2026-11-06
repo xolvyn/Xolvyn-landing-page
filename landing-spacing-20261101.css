@@ -1,5 +1,4 @@
 /* Homepage layouts; shared values are defined in site-system.css. */
-#navbar.hero-cta-hidden .nav-cta { display: none; }
 main > .section--lg .section-sub:last-child { margin-bottom: 0; }
 #features .hiw-step { padding-block: 20px; }
 
