@@ -1,10 +1,10 @@
 /* Xolvyn brand values. Keep layout, typography and behavior on the existing system. */
 :root {
-  --brand-blue: #2E7BFF;
-  --brand-blue-strong: #206EF1;
-  --brand-blue-hover: #185ED4;
-  --brand-blue-bright: #84B1FE;
-  --brand-blue-rgb: 46, 123, 255;
+  --brand-blue: #007BAA;
+  --brand-blue-strong: #007BAA;
+  --brand-blue-hover: #006A93;
+  --brand-blue-bright: #58B9DD;
+  --brand-blue-rgb: 0, 123, 170;
 }
 
 /* ===== SELF-HOSTED FONTS (same-origin, variable woff2, latin subset) ===== */
@@ -168,7 +168,7 @@ img {
 }
 
 .section-cite a:focus-visible {
-  outline: 2px solid #93C5FD;
+  outline: 2px solid #91D7EF;
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -3681,7 +3681,7 @@ img {
 .blog-teaser-all:hover {
   background: rgba(var(--brand-blue-rgb), 0.12);
   border-color: rgba(var(--brand-blue-rgb), 0.5);
-  color: #93C5FD
+  color: #91D7EF
 }
 
 .blog-teaser-grid {
@@ -4242,7 +4242,7 @@ a.blog-card:hover {
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 2px 6px;
   border-radius: 4px;
-  color: #93C5FD
+  color: #91D7EF
 }
 
 /* Table of contents */
@@ -6473,7 +6473,7 @@ a.blog-card:hover {
 }
 
 .lp-hero-cta-primary:focus-visible {
-  outline: 2px solid #93C5FD;
+  outline: 2px solid #91D7EF;
   outline-offset: 3px;
 }
 
@@ -6504,7 +6504,7 @@ a.blog-card:hover {
 }
 
 .lp-hero-cta-ghost:focus-visible {
-  outline: 2px solid #93C5FD;
+  outline: 2px solid #91D7EF;
   outline-offset: 3px;
 }
 
@@ -6838,7 +6838,7 @@ a.blog-card:hover {
 }
 
 .founding-cta:focus-visible {
-  outline: 2px solid #93C5FD;
+  outline: 2px solid #91D7EF;
   outline-offset: 3px;
 }
 
@@ -6878,7 +6878,7 @@ a.blog-card:hover {
 
 .skip-link:focus {
   top: 12px;
-  outline: 2px solid #93C5FD;
+  outline: 2px solid #91D7EF;
   outline-offset: 2px;
 }
 
@@ -6902,7 +6902,7 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 [role="button"]:focus-visible {
-  outline: 2px solid #93C5FD;
+  outline: 2px solid #91D7EF;
   outline-offset: 2px;
 }
 
