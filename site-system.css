@@ -29,7 +29,7 @@
   --site-body-leading: 26px;
   --site-small-size: 14px;
   --site-small-leading: 22px;
-  --site-label-size: 12px;
+  --site-label-size: 13px;
 }
 .section, .section--lg { padding-block: var(--site-section-space); }
 .section-title { margin-bottom: var(--site-space-3); color: var(--site-text); font-size: var(--site-title-size); line-height: var(--site-title-leading); font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }

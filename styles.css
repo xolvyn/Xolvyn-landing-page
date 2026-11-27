@@ -1,5 +1,7 @@
 /* Xolvyn brand values. Keep layout, typography and behavior on the existing system. */
 :root {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
   --brand-blue: #007BAA;
   --brand-blue-strong: #007BAA;
   --brand-blue-hover: #006A93;
@@ -11,17 +13,17 @@
 @font-face {
   font-family: 'Inter';
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('fonts/inter-variable.woff2') format('woff2')
+  src: url('fonts/inter-latin-opsz-normal.woff2') format('woff2')
 }
 
 @font-face {
   font-family: 'JetBrains Mono';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 100 800;
   font-display: swap;
-  src: url('fonts/jetbrains-mono-variable.woff2') format('woff2')
+  src: url('fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2')
 }
 
 /* ===== RESET & BASE ===== */
@@ -47,7 +49,11 @@ html {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-optical-sizing: auto;
+  font-synthesis-weight: none;
+  -moz-osx-font-smoothing: grayscale;
   background: #0A0A0A;
   color: rgba(255, 255, 255, 0.9);
   line-height: 1.7;
@@ -99,8 +105,10 @@ img {
   max-width: 100%
 }
 
-.mono {
-  font-family: 'JetBrains Mono', monospace
+code, kbd, pre, samp, .font-mono, .mono {
+  font-feature-settings: normal;
+  font-variant-ligatures: none;
+  font-family: var(--font-mono)
 }
 
 /* ===== UTILITIES ===== */
@@ -119,7 +127,7 @@ img {
 }
 
 .section-label {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.05em;
@@ -227,8 +235,8 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.02em;
   color: rgba(255, 255, 255, 0.72);
@@ -252,7 +260,7 @@ img {
   }
 
   .cred-chip {
-    font-size: 11px;
+    font-size: 13px;
     padding: 6px 12px;
   }
 }
@@ -297,7 +305,7 @@ img {
 
 .text-code {
   color: var(--brand-blue-bright);
-  font-family: 'JetBrains Mono', monospace
+  font-family: var(--font-mono)
 }
 
 /* Content stays visible even if animation initialization fails. */
@@ -588,7 +596,7 @@ img {
   background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(34, 197, 94, 0.06) 100%);
   color: #4ADE80;
   font-weight: 700;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   border-right: 1px solid rgba(255, 255, 255, 0.08)
@@ -677,8 +685,8 @@ img {
 
 /* Microcopy */
 .hero-micro {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.4);
   margin: 0 auto 72px;
   text-align: center
@@ -710,7 +718,7 @@ img {
   max-width: 660px;
   margin: -6px auto 26px;
   color: rgba(255, 255, 255, 0.5);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.04em
 }
@@ -739,7 +747,7 @@ img {
 
 @media(max-width:768px) {
   .hero-trust-strip {
-    font-size: 11px;
+    font-size: 13px;
     gap: 8px 10px;
     margin-bottom: 22px
   }
@@ -805,8 +813,8 @@ img {
 }
 
 .mock-repo-url {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.3);
   margin-top: 2px
 }
@@ -851,7 +859,7 @@ img {
 }
 
 .mock-grade-label {
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -873,7 +881,7 @@ img {
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  font-size: 12px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.7);
   white-space: nowrap;
   flex-shrink: 0
@@ -904,7 +912,7 @@ img {
   gap: 5px;
   padding: 7px 11px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.07);
@@ -994,7 +1002,7 @@ img {
 
 .mock-sidebar-title {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1003,7 +1011,7 @@ img {
 
 .mock-sidebar-meta {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.22);
   margin-top: 3px
 }
@@ -1048,9 +1056,9 @@ img {
 }
 
 .mock-layer-count {
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.3);
-  font-family: 'JetBrains Mono', monospace
+  font-family: var(--font-mono)
 }
 
 .mock-layer-arrow {
@@ -1081,7 +1089,7 @@ img {
 }
 
 .mock-file>span:nth-child(2) {
-  font-size: 12px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.55);
   flex: 1;
   white-space: nowrap;
@@ -1117,9 +1125,9 @@ img {
 }
 
 .mock-file-count {
-  font-size: 10px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.3);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   white-space: nowrap;
   min-width: 24px;
   text-align: right
@@ -1151,11 +1159,11 @@ img {
   font-size: 15px;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.95);
-  font-family: 'JetBrains Mono', monospace
+  font-family: var(--font-mono)
 }
 
 .mock-file-tag {
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1171,8 +1179,8 @@ img {
 }
 
 .mock-file-breadcrumb {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.3)
 }
 
@@ -1191,7 +1199,7 @@ img {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1222,7 +1230,7 @@ img {
 }
 
 .mock-why-label {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1254,7 +1262,7 @@ img {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1285,14 +1293,14 @@ img {
 
 .mock-import-name {
   flex: 1;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.8);
-  font-family: 'JetBrains Mono', monospace
+  font-family: var(--font-mono)
 }
 
 .mock-import-tag {
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1361,7 +1369,7 @@ img {
 
 .mock-lb-title {
   display: block;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1370,7 +1378,7 @@ img {
 
 .mock-lb-meta {
   display: block;
-  font-size: 10px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.25);
   margin-top: 2px
 }
@@ -1400,7 +1408,7 @@ img {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.07);
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.5);
   white-space: nowrap
 }
@@ -1408,7 +1416,7 @@ img {
 .mock-lb-next strong {
   color: rgba(255, 255, 255, 0.85);
   font-weight: 700;
-  font-family: 'JetBrains Mono', monospace
+  font-family: var(--font-mono)
 }
 
 /* Search bar */
@@ -1422,14 +1430,14 @@ img {
 }
 
 .mock-search-text {
-  font-size: 12px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.45);
   flex: 1
 }
 
 .mock-search-kbd {
-  font-size: 11px;
-  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-family: var(--font-mono);
   color: rgba(255, 255, 255, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.12);
   padding: 2px 7px;
@@ -1555,8 +1563,8 @@ img {
 }
 
 .pain-stat {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.5);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -1627,8 +1635,8 @@ img {
   border: 1px solid rgba(255, 255, 255, 0.04);
   border-radius: 8px;
   padding: 12px 14px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   color: var(--brand-blue-bright);
   line-height: 1.7
 }
@@ -1651,7 +1659,7 @@ img {
   display: inline-block;
   padding: 5px 14px;
   border-radius: 20px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   margin-bottom: 16px;
   letter-spacing: 0.01em
@@ -1741,7 +1749,7 @@ img {
 }
 
 .metric-card .number {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 42px;
   font-weight: 800;
   color: var(--brand-blue);
@@ -1760,8 +1768,8 @@ img {
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 14px;
   padding: 28px 32px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   line-height: 2;
   max-width: 680px;
   margin: 0 auto;
@@ -1825,7 +1833,7 @@ img {
   color: rgba(255, 255, 255, 0.02);
   line-height: 1;
   pointer-events: none;
-  font-family: 'Inter', sans-serif
+  font-family: var(--font-sans)
 }
 
 .step-icon {
@@ -1858,8 +1866,8 @@ img {
 }
 
 .step-num {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1902,8 +1910,8 @@ img {
   background: rgba(0, 0, 0, 0.3);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 8px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   color: var(--brand-blue-bright);
   align-self: flex-start;
   margin-top: auto;
@@ -2003,7 +2011,7 @@ img {
   transform: translateX(-50%);
   background: linear-gradient(135deg, var(--brand-blue), var(--brand-blue-hover));
   color: #fff;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2021,7 +2029,7 @@ img {
   gap: 5px;
   padding: 4px 9px;
   border-radius: 5px;
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -2062,7 +2070,7 @@ img {
 }
 
 .price-blur {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 36px;
   font-weight: 800;
   color: rgba(255, 255, 255, 0.85);
@@ -2430,7 +2438,7 @@ img {
   font-size: 20px;
   font-weight: 800;
   color: rgba(255, 255, 255, 0.85);
-  font-family: 'JetBrains Mono', monospace
+  font-family: var(--font-mono)
 }
 
 .wp-item span {
@@ -2611,7 +2619,7 @@ img {
 }
 
 .footer h2 {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -2804,20 +2812,20 @@ img {
   }
 
   .hero-badge {
-    font-size: 11px;
+    font-size: 13px;
     flex-wrap: wrap;
     max-width: 90vw
   }
 
   .badge-status {
     padding: 7px 11px;
-    font-size: 10px;
+    font-size: 13px;
     letter-spacing: 0.06em
   }
 
   .badge-info {
     padding: 7px 13px;
-    font-size: 12px
+    font-size: 13px
   }
 
   /* Section typography */
@@ -2839,7 +2847,7 @@ img {
   }
 
   .section-label {
-    font-size: 11px;
+    font-size: 13px;
     margin-bottom: 10px
   }
 
@@ -2929,12 +2937,12 @@ img {
   /* Plan banner */
   .plan-banner {
     max-width: 100%;
-    font-size: 12px;
+    font-size: 13px;
     padding: 9px 14px 9px 12px
   }
 
   .plan-banner-text {
-    font-size: 12px
+    font-size: 13px
   }
 
   /* ===== MOBILE MOCKUP — compact ===== */
@@ -2961,11 +2969,11 @@ img {
   }
 
   .mock-repo-name {
-    font-size: 12px
+    font-size: 13px
   }
 
   .mock-repo-url {
-    font-size: 10px;
+    font-size: 13px;
     max-width: 140px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -2978,7 +2986,7 @@ img {
 
   .mock-mentor-btn {
     padding: 8px 12px;
-    font-size: 11px;
+    font-size: 13px;
     gap: 5px;
     margin-left: auto
   }
@@ -3012,7 +3020,7 @@ img {
   }
 
   .mock-layer-name {
-    font-size: 12px
+    font-size: 13px
   }
 
   .mock-files {
@@ -3025,7 +3033,7 @@ img {
   }
 
   .mock-file>span:nth-child(2) {
-    font-size: 11px
+    font-size: 13px
   }
 
   .mock-file-bar {
@@ -3048,11 +3056,11 @@ img {
   }
 
   .mock-lb-title {
-    font-size: 9px
+    font-size: 13px
   }
 
   .mock-lb-meta {
-    font-size: 9px
+    font-size: 13px
   }
 
   .mock-lb-next {
@@ -3068,7 +3076,7 @@ img {
   }
 
   .mock-search-text {
-    font-size: 11px;
+    font-size: 13px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap
@@ -3077,7 +3085,7 @@ img {
   /* Trust bar — wrap nicely */
   .hero-trust {
     gap: 10px 14px;
-    font-size: 12px;
+    font-size: 13px;
     padding: 0 16px
   }
 
@@ -3086,7 +3094,7 @@ img {
   }
 
   .trust-item {
-    font-size: 12px
+    font-size: 13px
   }
 
   /* Metrics */
@@ -3099,11 +3107,11 @@ img {
   }
 
   .metric-card .label {
-    font-size: 12px
+    font-size: 13px
   }
 
   .terminal-block {
-    font-size: 11px;
+    font-size: 13px;
     padding: 18px 16px;
     line-height: 1.9;
     overflow-x: auto
@@ -3127,7 +3135,7 @@ img {
   }
 
   .pricing-note {
-    font-size: 12px;
+    font-size: 13px;
     padding: 0 16px
   }
 
@@ -3180,7 +3188,7 @@ img {
     flex-direction: column;
     text-align: center;
     gap: 16px;
-    font-size: 12px
+    font-size: 13px
   }
 
   .footer-brand p {
@@ -3189,7 +3197,7 @@ img {
   }
 
   .footer h2 {
-    font-size: 11px;
+    font-size: 13px;
     margin-bottom: 14px
   }
 
@@ -3221,7 +3229,7 @@ img {
   }
 
   .wp-item span {
-    font-size: 11px
+    font-size: 13px
   }
 
   /* Step 2 — involvement */
@@ -3231,7 +3239,7 @@ img {
   }
 
   .step2-sub {
-    font-size: 12px
+    font-size: 13px
   }
 
   .involvement-card {
@@ -3243,7 +3251,7 @@ img {
   }
 
   .involvement-desc {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.5
   }
 
@@ -3299,18 +3307,18 @@ img {
 
   /* Badge wraps cleanly */
   .hero-badge {
-    font-size: 10px;
+    font-size: 13px;
     border-radius: 8px
   }
 
   .badge-status {
     padding: 6px 10px;
-    font-size: 9px
+    font-size: 13px
   }
 
   .badge-info {
     padding: 6px 10px;
-    font-size: 11px
+    font-size: 13px
   }
 
   /* Footer single column */
@@ -3344,7 +3352,7 @@ img {
 
   /* Pain stat — keep readable */
   .pain-stat {
-    font-size: 10px;
+    font-size: 13px;
     padding: 6px 10px
   }
 
@@ -3360,17 +3368,17 @@ img {
   }
 
   .mock-repo-name {
-    font-size: 11px
+    font-size: 13px
   }
 
   .mock-repo-url {
-    font-size: 9px;
+    font-size: 13px;
     max-width: 110px
   }
 
   .mock-mentor-btn {
     padding: 7px 10px;
-    font-size: 10px
+    font-size: 13px
   }
 
   .mock-mentor-btn svg {
@@ -3386,7 +3394,7 @@ img {
   /* Terminal block */
   .feature-card .terminal,
   .code-pill {
-    font-size: 10px
+    font-size: 13px
   }
 
   /* Lists smaller */
@@ -3396,7 +3404,7 @@ img {
   }
 
   .pricing-features-hint li {
-    font-size: 12px
+    font-size: 13px
   }
 
   .faq-a p {
@@ -3625,7 +3633,7 @@ img {
 }
 
 .modal-meta {
-  font-size: 12px !important;
+  font-size: 13px !important;
   color: rgba(255, 255, 255, 0.45) !important;
   padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -3727,8 +3735,8 @@ a.blog-teaser-card:hover {
 
 .blog-teaser-tag {
   display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -3777,8 +3785,8 @@ a.blog-teaser-card:hover {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.45);
   margin-bottom: 12px
 }
@@ -3949,8 +3957,8 @@ a.blog-card:hover {
   position: absolute;
   top: 18px;
   right: 18px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.1em;
   color: var(--brand-blue);
@@ -3962,8 +3970,8 @@ a.blog-card:hover {
 
 .blog-card-tag {
   display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -4007,8 +4015,8 @@ a.blog-card:hover {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.45);
   margin-bottom: 14px
 }
@@ -4077,7 +4085,7 @@ a.blog-card:hover {
 }
 
 .article-breadcrumb {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 13px;
   margin-bottom: 24px
 }
@@ -4093,8 +4101,8 @@ a.blog-card:hover {
 
 .article-tag {
   display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -4127,7 +4135,7 @@ a.blog-card:hover {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 13px;
   color: rgba(255, 255, 255, 0.45);
   padding-bottom: 24px;
@@ -4236,7 +4244,7 @@ a.blog-card:hover {
 }
 
 .article-body code {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.9em;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -4255,8 +4263,8 @@ a.blog-card:hover {
 }
 
 .toc-title {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -4327,7 +4335,7 @@ a.blog-card:hover {
 /* Article code blocks */
 .article-code {
   display: block;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 13.5px;
   line-height: 1.7;
   background: #0F0F0F;
@@ -4506,7 +4514,7 @@ a.blog-card:hover {
   .blog-card-featured::after {
     top: 22px;
     right: 22px;
-    font-size: 9.5px;
+    font-size: 13px;
     padding: 3px 8px;
     letter-spacing: 0.08em
   }
@@ -4558,7 +4566,7 @@ a.blog-card:hover {
   }
 
   .article-code {
-    font-size: 12.5px;
+    font-size: 13px;
     padding: 16px 18px
   }
 
@@ -4598,13 +4606,13 @@ a.blog-card:hover {
 
   /* Featured card: shorten tag label + tighten badge so both fit on one row */
   .blog-card-featured .blog-card-tag {
-    font-size: 10px;
+    font-size: 13px;
     padding: 3px 8px;
     letter-spacing: 0.04em
   }
 
   .blog-card-featured::after {
-    font-size: 9px;
+    font-size: 13px;
     padding: 2px 7px
   }
 }
@@ -4768,8 +4776,8 @@ a.blog-card:hover {
 }
 
 .role-tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.03em;
   color: rgba(255, 255, 255, 0.6);
@@ -4796,8 +4804,8 @@ a.blog-card:hover {
 }
 
 .role-col h4 {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -4886,7 +4894,7 @@ a.blog-card:hover {
 
 .honest-num {
   grid-row: 1 / span 2;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 22px;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.18);
@@ -4917,7 +4925,7 @@ a.blog-card:hover {
 }
 
 .honest-block .mono-accent {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   color: var(--brand-blue-bright);
   font-size: 13.5px
 }
@@ -4936,8 +4944,8 @@ a.blog-card:hover {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -4980,8 +4988,8 @@ a.blog-card:hover {
 .challenge-step::before {
   counter-increment: chstep;
   content: counter(chstep, decimal-leading-zero);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 700;
   color: var(--brand-blue-bright);
   display: block;
@@ -5074,8 +5082,8 @@ a.blog-card:hover {
   background: rgba(var(--brand-blue-rgb), 0.12);
   border: 1px solid rgba(var(--brand-blue-rgb), 0.25);
   color: var(--brand-blue-bright);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -5096,8 +5104,8 @@ a.blog-card:hover {
 }
 
 .modal-motive .modal-motive-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -5141,8 +5149,8 @@ a.blog-card:hover {
 }
 
 .secret-reveal .secret-kicker {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   letter-spacing: 0.06em;
   color: #A78BFA;
   margin-bottom: 14px
@@ -5179,8 +5187,8 @@ a.blog-card:hover {
 
 .role-do > h4,
 .role-stack > h4 {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -5211,8 +5219,8 @@ a.blog-card:hover {
 }
 
 .stack-group h5 {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -5252,7 +5260,7 @@ a.blog-card:hover {
 
 .stack-group .q {
   display: block;
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.45;
   color: rgba(255, 255, 255, 0.42);
   margin-top: 1px
@@ -5473,15 +5481,15 @@ a.blog-card:hover {
 }
 
 .findings-repo {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 13px;
   color: rgba(255, 255, 255, 0.4);
   letter-spacing: -0.01em
 }
 
 .findings-grade {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 600;
   color: #F59E0B;
   background: rgba(245, 158, 11, 0.08);
@@ -5492,8 +5500,8 @@ a.blog-card:hover {
 }
 
 .findings-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.1em;
   color: rgba(255, 255, 255, 0.35);
@@ -5538,7 +5546,7 @@ a.blog-card:hover {
 }
 
 .finding-file {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 14px;
   color: rgba(255, 255, 255, 0.92);
   font-weight: 500;
@@ -5562,7 +5570,7 @@ a.blog-card:hover {
 }
 
 .finding-count {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 13px;
   color: rgba(255, 255, 255, 0.7);
   font-weight: 500;
@@ -5590,15 +5598,15 @@ a.blog-card:hover {
   .finding-row { gap: 16px }
   .finding-right { width: 100px }
   .finding-file { font-size: 13px }
-  .finding-desc { font-size: 12px }
-  .findings-repo { font-size: 12px }
+  .finding-desc { font-size: 13px }
+  .findings-repo { font-size: 13px }
 }
 
 @media(max-width:480px) {
   .findings-inner { padding: 16px }
   .finding-right { width: 80px }
-  .finding-file { font-size: 12px }
-  .finding-count { font-size: 12px }
+  .finding-file { font-size: 13px }
+  .finding-count { font-size: 13px }
 }
 
 /* ===== HOW IT WORKS ===== */
@@ -5630,7 +5638,7 @@ a.blog-card:hover {
 }
 
 .how-step-num {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 28px;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.18)
@@ -5740,8 +5748,8 @@ a.blog-card:hover {
   border: 1px solid rgba(52, 211, 153, 0.45);
   background: rgba(34, 197, 94, 0.1);
   border-radius: 100px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -5793,14 +5801,14 @@ a.blog-card:hover {
   }
 
   .hero-pill-beta {
-    font-size: 9.5px;
+    font-size: 13px;
     letter-spacing: 0.05em;
     padding: 4px 9px;
     gap: 6px
   }
 
   .hero-pill-launch {
-    font-size: 11.5px
+    font-size: 13px
   }
 }
 
@@ -5952,8 +5960,8 @@ a.blog-card:hover {
 
 .pillar-tag {
   margin: 5px 0 0;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.5)
 }
@@ -6071,7 +6079,7 @@ a.blog-card:hover {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -6239,7 +6247,7 @@ a.blog-card:hover {
   }
 
   .hiw-num {
-    font-size: 12px;
+    font-size: 13px;
     margin-bottom: 18px
   }
 
@@ -6633,8 +6641,8 @@ a.blog-card:hover {
 }
 
 .finding-sev {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -6646,22 +6654,22 @@ a.blog-card:hover {
 }
 
 .finding-cvss {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.5);
   font-variant-numeric: tabular-nums;
 }
 
 .finding-file {
   margin: 0;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.92);
 }
 
 .finding-desc {
   margin: 4px 0 0;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.5);
 }
@@ -6679,7 +6687,7 @@ a.blog-card:hover {
 }
 
 .finding-blast-label {
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.02em;
   color: rgba(255, 255, 255, 0.5);
@@ -6687,7 +6695,7 @@ a.blog-card:hover {
 
 /* the point of the card - most eye-catching element */
 .finding-blast-count {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 14px;
   font-weight: 700;
   color: var(--brand-blue-bright);
@@ -6798,7 +6806,7 @@ a.blog-card:hover {
   .lp-hero-cta-primary { width: auto; min-width: 220px; justify-content: center; }
   .lp-hero-cta-ghost { width: auto; min-width: 220px; justify-content: center; }
   .lp-hero-trust { grid-template-columns: repeat(2, auto); gap: 10px 20px; }
-  .lp-hero-trust li { font-size: 12px; }
+  .lp-hero-trust li { font-size: 13px; }
   .lp-hero-shot-img { border-radius: 10px; }
 }
 
@@ -6924,3 +6932,6 @@ select:focus-visible,
   line-height: 1.5;
   text-align: left;
 }
+
+h1, h2, h3 { text-wrap: balance; }
+button, input, select, textarea { font-family: inherit; font-feature-settings: inherit; }
