@@ -11,10 +11,10 @@ for (const name of pages) {
   assert.ok(!forbidden.test(html), 'Unapproved claim or price: '+name);
   assert.ok(!/Xolvyn_(?:Full_Lockup|Mark)|\/og-image\.png/.test(html), 'Old artwork reference: '+name);
   assert.ok(html.includes('/assets/brand/xolvyn-logo-dark-small-20261124.svg'), 'Missing approved logo: '+name);
-  assert.ok(html.includes('/assets/brand/favicon-20261124.ico'), 'Missing versioned favicon: '+name);
+  assert.ok(html.includes('/assets/brand/favicon-20261127.ico'), 'Missing versioned favicon: '+name);
   assert.ok(html.includes('styles.css?v=20261124'), 'Unversioned stylesheet: '+name);
   assert.ok(html.includes('/site-system.css?v=20261106-footer'), 'Missing shared site system: '+name);
-  assert.ok(html.includes('href="/assets/brand/favicon-96-20261124.png" sizes="96x96"'), 'Missing high-resolution favicon: '+name);
+  assert.ok(html.includes('href="/assets/brand/favicon-96-20261127.png" sizes="96x96"'), 'Missing high-resolution favicon: '+name);
   for (const script of html.matchAll(/<script\b[^>]*src="([^"]+)"/g)) {
     if (new URL(script[1], 'https://getxolvyn.com/').pathname === '/script.js') {
       assert.equal(script[1], '/script.js?v=20261106-nav', 'Shared-script release reference: '+name);
@@ -90,10 +90,10 @@ visibleFaq.forEach((item, index) => {
   assert.equal(item[2], faq[index].acceptedAnswer.text, 'FAQ answer');
 });
 assert.ok(!fs.existsSync(path.join(root, 'pricing.html')), 'Do not publish pricing before approval.');
-assert.equal(fs.readFileSync(path.join(root, 'favicon.ico')).compare(fs.readFileSync(path.join(root, 'assets/brand/favicon-20261124.ico'))), 0);
+assert.equal(fs.readFileSync(path.join(root, 'favicon.ico')).compare(fs.readFileSync(path.join(root, 'assets/brand/favicon-20261127.ico'))), 0);
 const social = fs.readFileSync(path.join(root, 'assets/brand/og-xolvyn-company-20261124.png'));
 assert.equal(social.readUInt32BE(16), 1200); assert.equal(social.readUInt32BE(20), 630);
-const icon = fs.readFileSync(path.join(root, 'assets/brand/favicon-96-20261124.png'));
+const icon = fs.readFileSync(path.join(root, 'assets/brand/favicon-96-20261127.png'));
 assert.equal(icon.readUInt32BE(16), 96); assert.equal(icon.readUInt32BE(20), 96);
 for (const media of home.matchAll(/<source\b[^>]*srcset="([^"]+)"/g)) {
   for (const candidate of media[1].split(',')) {
@@ -110,7 +110,7 @@ assert.ok(article.includes('The upstream tests were not executed for this articl
 const articleGraph = [...article.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
 assert.equal(articleGraph.find(item => item['@type'] === 'BlogPosting').dateModified, '2026-11-05');
 assert.ok(article.includes('Updated Nov 5, 2026'), 'Visible article date must match its metadata');
-for (const name of ['xolvyn-logo-dark-20261124.svg', 'xolvyn-logo-dark-small-20261124.svg', 'xolvyn-icon-20261124.svg']) {
+for (const name of ['xolvyn-logo-dark-20261124.svg', 'xolvyn-logo-dark-small-20261124.svg', 'xolvyn-icon-20261127.svg']) {
   const svg = fs.readFileSync(path.join(root, 'assets/brand', name), 'utf8');
   assert.ok(svg.includes('viewBox=') && svg.includes('#007BAA'));
   assert.ok(!/<(?:script|text|image)\b|https?:\/\/(?!www\.w3\.org)/.test(svg), 'Unexpected preview wrapper or font-based wordmark');
